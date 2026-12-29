@@ -20,3 +20,7 @@
 #     class: MyBot
 
 players:
+
+  # jparisu bot
+  - file: jparisu-dijkstra.py
+    class: Dijkstra
