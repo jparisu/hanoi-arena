@@ -56,7 +56,7 @@ jobs:
           hanoi-evaluate --seed "${SEED:-$((GITHUB_RUN_NUMBER * 100))}" \
             --out results/leaderboard.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: leaderboard
           path: results/leaderboard.json
@@ -72,7 +72,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: leaderboard
 
