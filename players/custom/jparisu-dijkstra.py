@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from heapq import heappush, heappop
+from heapq import heappop, heappush
 
-from hanoiarena.game import Move, State, Pegs
-from hanoiarena.game import legal_moves, move_cost, apply_move, is_solved
+from hanoiarena.game import Move, Pegs, State, apply_move, is_solved, legal_moves, move_cost
 from hanoiarena.player import Player
 
 
@@ -35,17 +34,17 @@ class Dijkstra(Player):
         return "Explores positions with Dijkstra's algorithm until it reaches the solution."
 
     def choose_move(self, state: State) -> Move:
-        if not self._path or not state.pegs in self._path:
+        if state.pegs not in self._path:
             self._path = self._reckon_dijkstra(state)
         return self._path[state.pegs]
 
     def _reckon_dijkstra(self, state: State) -> dict[Pegs,Move]:
         # Dijkstra's algorithm.
 
-        queue : list[tuple[int, Pegs, tuple[Move,Pegs]]] = []  # store the nodes to visit
-        visited : dict[Pegs, tuple[Move,Pegs]] = {}  # store the visited nodes
+        queue : list[tuple[int, Pegs, tuple[Move,Pegs] | None]] = []  # store the nodes to visit
+        visited : dict[Pegs, tuple[Move,Pegs] | None] = {}  # store the visited nodes
 
-        queue.append((0, state.pegs, (None,None)))
+        queue.append((0, state.pegs, None))
 
         while len(queue) != 0:
 
@@ -64,12 +63,10 @@ class Dijkstra(Player):
 
                 path : dict[Pegs,Move] = {}  # Store
 
-                prev_move = previous[0]
-                prev_pegs = previous[1]
-
-                while prev_move != None:
+                while previous is not None:
+                    prev_move, prev_pegs = previous
                     path[prev_pegs] = prev_move
-                    prev_move, prev_pegs = visited[prev_pegs]
+                    previous = visited[prev_pegs]
 
                 return path
 
