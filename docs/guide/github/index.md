@@ -8,19 +8,6 @@ primero de sentirte cómodo con los commits y las ramas.
 
 ---
 
-## El ciclo que vas a repetir
-
-```mermaid
-flowchart LR
-    B["🌿 Rama"] --> C["💾 Commits"]
-    C --> P["🔀 Pull request"]
-    P --> A["🤖 CI comprueba"]
-    A --> R["👀 Revisión"]
-    R --> M["✅ Merge a main"]
-```
-
----
-
 ## Las páginas
 
 <div class="grid cards" markdown>

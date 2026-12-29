@@ -122,27 +122,8 @@ and the ruleset:
 
 ## Good practices
 
-Configuration enforces rules, but a healthy project also depends on habits the
-settings cannot check:
-
-- **Pull requests with well-written commits.** Small, atomic commits with clear
-  messages (see [Workflow § Commit best practices](workflow.md#commit-best-practices))
-  make review fast and the history readable.
-- **Green before review.** Get the checks passing before you ask a teammate to
-  review — do not spend their time on something CI would have caught.
-- **Balanced contribution.** On a team assignment, everyone should open pull
-  requests and everyone should review them. The **Insights → Contributors** page
-  makes the balance (or imbalance) visible.
-- **Review kindly and concretely.** Comment on the code, not the person; suggest,
-  do not just reject.
-
-Together, the enforced rules and these habits are what let a team move quickly
-*without* breaking `main` or stepping on each other's work.
-
-!!! danger "Scheduled workflows are disabled after 60 days of inactivity"
-    GitHub turns off `schedule:` triggers in a repository with no activity for
-    two months, and tells you only by email. If the weekly evaluation no longer runs
-    after a holiday, check this first and re-enable it from the Actions tab.
+In team work, everybody should open pull requests and everybody should review them.
+The **Insights → Contributors** page makes the balance visible.
 
 ---
 

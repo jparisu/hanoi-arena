@@ -281,17 +281,6 @@ The `-u` flag links your local `main` to `origin/main`, so from now on a plain
 
 ---
 
-## Recap
-
-In one short session you have used every core idea of this section:
-
-- **`init`** to create a repository and **`.gitignore`** to keep it clean,
-- **`add`** and **`commit`** to record snapshots,
-- **`status`**, **`log`** and **`diff`** to inspect state,
-- **`branch`** / **`checkout`** to work in isolation,
-- **`merge`** — including **resolving a conflict** — to bring work together,
-- **`remote`** and **`push`** to share it with the world.
-
 This is exactly the loop you will repeat, over and over, for the rest of the
 project. The next step is doing it *as a team*, which is what the
 [GitHub section](../github/index.md) is about.

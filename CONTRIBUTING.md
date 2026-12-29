@@ -9,13 +9,6 @@ Thanks for your interest! The main way to contribute is by **adding a new bot**
 >
 > This page is the short version.
 
-## The upload mechanism is the Pull Request
-
-There is no separate upload form. You **fork the repo, add your player file,
-register it in the manifest, and open a PR**. CI checks your player, and a
-maintainer reads it, reviews it and merges it. After the merge, the evaluation
-runs and the scoreboard is updated without anyone doing anything else.
-
 ## Add a player in 4 steps
 
 1. **Fork & clone**, then create a branch.
@@ -71,15 +64,7 @@ remember it. `state` is immutable: you can keep it and explore from it safely.
 
 ## Acceptance criteria (what the maintainer checks)
 
-A PR is merged only if it passes **all** of these:
-
-1. **Design** — one file in `players/custom/`, one entry in the manifest, minimal
-   and readable.
-2. **Correctness** — CI is green: unique name, legal moves, no errors and no move
-   over its time limit. Not solving a game is allowed, but it scores 0.
-3. **No malware** — the reviewer reads the code. No obfuscation, no
-   network/file/subprocess/`eval`/`exec`, no attempts to read secrets or escape
-   the sandbox. Anything suspicious is rejected on sight.
+They are in [Submit a player](https://hanoi-arena.readthedocs.io/en/latest/en/game/upload-a-bot/submit-a-player/#acceptance-criteria).
 
 ## Contributing to the library itself
 

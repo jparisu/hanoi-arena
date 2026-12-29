@@ -9,19 +9,6 @@ where the topic is covered in full.
     a public URL, and both are enough for this project. A custom domain is
     optional and changes nothing technically.
 
-??? question "Streamlit or a static page — which should I use?"
-    Streamlit if your team writes Python and nothing else; static if you want a
-    page that is always instant and never sleeps. The comparison table is on the
-    [Web app](index.md) page, and [Hosting](hosting.md) explains the trade-off
-    behind it. Both are acceptable answers.
-
-??? question "Can I write the game rules again in JavaScript? It would be easier."
-    You can, and you will regret it. Two implementations of the same rules
-    always drift, and then your page and your evaluation disagree about which
-    moves are legal. Either run your Python in the browser with
-    [Pyodide](static-web/pyodide.md), or use [Streamlit](streamlit/index.md) so
-    there is no second language at all.
-
 ??? question "Why is my GitHub Pages site showing a 404?"
     Four usual causes, in the order worth checking: Pages is not enabled
     (**Settings → Pages**); the **Source** is set to a branch that has no site
@@ -42,19 +29,6 @@ where the topic is covered in full.
     browser is caching. Hard-reload (`Ctrl`+`Shift`+`R`), and add
     `{ cache: "no-store" }` to any `fetch()` of a file your workflow updates.
 
-??? question "Why does my Streamlit app take 30 seconds to load the first time?"
-    It went to sleep. A free Community Cloud app shuts down after a period with
-    no visitors, and the next visitor waits for it to wake. Nothing is wrong,
-    and there is no setting to disable it — open the app a few minutes before a
-    demo. See [the limits](streamlit/cloud.md#the-limits-that-will-bite-you).
-
-??? question "Why does my Pyodide page take several seconds to load *every* first visit?"
-    Because it is downloading a Python interpreter — around 10 MB, plus your own
-    code. That cost is real and cannot be removed; show a progress message
-    instead of a blank page, and note that the second visit is fast because the
-    browser caches it. See
-    [what the user pays for](static-web/pyodide.md#what-the-user-pays-for).
-
 ??? question "My Streamlit app resets the board every time I click."
     You are keeping the game in a normal variable. Streamlit re-runs the whole
     script on every interaction, so only `st.session_state` survives. Guard the
@@ -68,32 +42,12 @@ where the topic is covered in full.
     perfectly well to a game UI; this repository's page is about 2,000 lines with
     no JavaScript build step at all.
 
-??? question "Where do I store data if there is no database?"
-    In a **JSON file in the repository**, written by a
-    [workflow](../github/actions.md) on a separate branch and read by the page with
-    one `fetch()`. It is versioned and free. For per-visitor
-    preferences, `localStorage`. For a shareable game, the URL. See
-    [Hosting](hosting.md#where-data-lives-when-there-is-no-database).
-
-??? question "Can I hide an API key in my JavaScript?"
-    No. Everything the browser downloads is readable by anyone who opens the
-    developer tools — minifying it changes nothing. If something must stay
-    secret, it cannot live in a static page; put it in
-    [Streamlit's secrets](streamlit/cloud.md#configuration-and-secrets) or drop
-    the requirement. For a game project you almost certainly do not need one.
-
 ??? question "Can the page store a person's score and compare it with everybody else's?"
     Not without a server. Every option in this section runs the game either in
     one browser or in one process; there is nothing gathering the results of
     different visitors. The assignment asks for a person to be able to play a
     complete game and for the ranking of the **bots** to be published, and both fit
     comfortably. A personal best can be kept in `localStorage`.
-
-??? question "Do I have to commit the built files?"
-    No — and you should not. `web/py.zip` and a copied `leaderboard.json` are
-    build output: let the [deploy workflow](../github/actions.md) produce them
-    and keep them in `.gitignore`. Committed build output makes every rebuild a
-    diff and every merge a conflict.
 
 ??? question "My deploy works but a fork's pull request cannot publish a preview. Is it broken?"
     No, that is deliberate. A workflow triggered by a fork runs without secrets

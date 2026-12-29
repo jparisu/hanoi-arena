@@ -121,10 +121,6 @@ With 4 pegs, each extra disc makes the game four times larger.
     - A computer can go through 16,384 positions, but a bot has **1 second per
       move**. The hard part is searching **well**, not just searching.
 
-    That is why Hanoi is the example project and appears struck out in the list of
-    games of the assignment: your game must be harder to solve by exhaustive
-    search.
-
 ---
 
 ## Which search ideas apply

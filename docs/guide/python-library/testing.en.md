@@ -90,18 +90,8 @@ pytest
 ```
 
 !!! tip "Install the package before testing it"
-    The package lives under `src/`, which Python does not search by default, so a
-    bare `pytest` on a fresh clone fails with `No module named 'hanoiarena'`. The
-    editable install (`pip install -e .`) is what puts it on the path — and it
-    means the tests run against the library exactly as a user receives it. Parts
-    of the project that are *not* installed packages, like `players/` and `web/`,
-    are put on the path by `conftest.py`.
-
-```console
-$ pytest -q tests/test_game.py
-.........................................                                [100%]
-41 passed in 0.04s
-```
+    Without installing it, `pytest` fails with `No module named 'hanoiarena'`
+    ([why](organization.md#the-src-layout)).
 
 The everyday features you will reach for:
 
@@ -144,20 +134,10 @@ The everyday features you will reach for:
 When your library defines an interface that outsiders fill in
 (see [API § Designing a plug-in API](api.md#designing-a-plug-in-api)), the most
 valuable tests are the ones that check **every** implementation against the same
-rules. In this project, each submitted bot plays on every level:
+rules. In this project, each submitted bot plays on every level, in
+[`test_custom_players.py`](https://github.com/jparisu/hanoi-arena/blob/main/tests/test_custom_players.py).
 
-```python
-# tests/test_custom_players.py
-@pytest.mark.parametrize("level", LEVELS, ids=lambda level: level.name)
-@pytest.mark.parametrize("name", CUSTOM_NAMES)
-def test_plays_every_level_without_failing(name, level):
-    """Not solving a game is allowed; crashing, hanging or cheating is not."""
-    for seed in SEEDS:
-        result = play_game(_kind(name), create_state(level, seed), seed=seed, limits=LIMITS)
-        assert result.result not in FAILURES, f"seed {seed}: {result.result}: {result.detail}"
-```
-
-`CUSTOM_NAMES` comes from `players/custom/players.yaml`, so a new bot is covered as
+The list of bots comes from `players/custom/players.yaml`, so a new bot is covered as
 soon as its line is added. The same file checks that no name is repeated and that the
 bot imports neither the solution nor another player. It runs in its own workflow, so
 that a broken bot does not turn everybody else's pull requests red.
@@ -167,9 +147,7 @@ misbehaves. `tests/test_evaluation.py` defines deliberately broken bots: `Crashe
 raises an exception, `Illegal` cheats, `Hangs` never answers, `Circles` keeps moving
 the same disc back and forth, `HangsAtBirth` hangs while being built. The tests assert
 that each one loses its own game, with the reason recorded, and that the run
-continues. That is
-the difference between a runner that works and a runner you can leave unattended
-with a stranger's code in it.
+continues.
 
 ---
 

@@ -130,36 +130,15 @@ Four parts are worth understanding:
 - **`[tool.*]`** — configuration for other tools kept in one place, instead of a
   `.flake8`, a `.mypy.ini` and a `pytest.ini` cluttering the root.
 
-!!! note "Real configuration carries its reasons"
-    This project's `[tool.mypy]` block has almost as much comment as settings. It
-    explains, for example, that without `explicit_package_bases` the file
-    `players/builtin/random.py` becomes module `random` and **shadows the standard
-    library** — so every `import random` inside the package resolved to a player
-    class. Configuration that surprised you once will surprise the next person;
-    write down why it is there.
-
 ### `__init__.py`
 
 An `__init__.py` file marks a directory as a **regular package**. Since Python 3.3
 a folder without one can still be imported, as a *namespace package*, but a
 library should be explicit: the file runs when the package is first imported, and
-it defines the package's **public surface**. This project's, trimmed:
+it defines the package's **public surface**.
 
-```python
-from . import game, levels
-from .game import Move, State
-from .player import Player
-from .registry import REGISTRY, Registry
-
-__all__ = ["game", "levels", "Move", "State", "Player", "Registry", "REGISTRY", "__version__"]
-__version__ = "0.1.0"
-```
-
-Eight names, chosen deliberately. They are the ones somebody writing a bot needs.
-Everything else — the evaluation, the manifest loader, the computation of the
-optimum — is reachable by its full path but is not part of what the package
-advertises on its front page. That distinction is the subject of
-[API](api.md).
+Which names to put there, and the file of this project, are in
+[API](api.md#what-an-api-is-here).
 
 ### `src/` — why the code is not at the root {#the-src-layout}
 
@@ -201,11 +180,9 @@ importable) and `web/` (so the browser bridge is).
 
 ### `requirements.txt`
 
-In many cases this file is used as a plain list of dependencies, one per line,
-traditionally used with `pip install -r requirements.txt`.
-This is a traditional system for keeping compatibility, but it is redundant with
-`pyproject.toml`, which already holds the list of dependencies and their versions.
-This project does not have one.
+Only needed to deploy on
+[Streamlit](../web-app/streamlit/cloud.md#dependencies). The dependencies of the library
+go in `pyproject.toml`. This project does not have one.
 
 ---
 

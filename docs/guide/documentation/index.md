@@ -53,9 +53,3 @@ request y lo publica Read the Docs.
     Respuestas rápidas a las dudas habituales.
 
 </div>
-
-!!! info "Dos destinos de publicación, un repositorio"
-    Este proyecto publica **dos** sitios: la web jugable en
-    [GitHub Pages](../github/pages.md) y esta documentación en Read the Docs. Son
-    artefactos distintos con necesidades distintas; la página de
-    [Read the Docs](readthedocs.md) explica cuándo elegir cuál.

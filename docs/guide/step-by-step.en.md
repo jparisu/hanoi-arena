@@ -6,25 +6,12 @@ to plug into, bots of your own, a page where anyone can play, and an evaluation
 that scores every bot and publishes the result.
 This guide puts that work in order, as a list of tasks.
 
-The work is split into seven steps, numbered 0 to 6, and each step into several
-tasks, from **T0.1** to **T6.3**. Each task builds on the one before it, so
-skipping one forces you back to it later with more code on top.
-
 ## How to use it
 
-Each task describes what has to be done by that point.
-Deciding *how* to do it is part of the exercise, and the technique you need is
-explained in the section of the [Guide](index.md) that each task links to.
-
-Every task ends in an observable result —a URL that opens, a command that
-answers, a test that passes— marked in a green box. Until that result can be
-demonstrated, the task is still open.
-
-Under the title of each task is the **requirement** of the assignment it
-contributes to, numbered 1.1 to 5.3. They are two different numberings: **T1.2**
-is a task of this guide and **1.2** is a requirement of the assignment. The table
-[Which page helps with each requirement](index.md#which-page-helps-with-each-requirement)
-goes the other way round.
+Each task says what must be done and links the page that explains the technique. It ends
+in a result you can check, shown in a green box. Under its title is the **requirement**
+of the assignment it contributes to: **T1.2** is a task of this guide and **1.2** is a
+requirement ([which page helps with each one](index.md#which-page-helps-with-each-requirement)).
 
 !!! note "The assignment has the last word"
     This guide proposes one path, not the only one. What is assessed are the
@@ -41,16 +28,6 @@ goes the other way round.
 ---
 
 ## The whole path
-
-```mermaid
-flowchart LR
-    S0["0 · The repository"] --> S1["1 · The game"]
-    S1 --> S2["2 · The platform"]
-    S2 --> S3["3 · The bots"]
-    S3 --> S4["4 · The web"]
-    S4 --> S5["5 · The evaluation"]
-    S5 --> S6["6 · Shipping it"]
-```
 
 | Step | What you build | When it ends, you have | Main requirements |
 |---|---|---|---|
@@ -115,11 +92,7 @@ and with the three files GitHub offers when you create it: a `README`, a
 `.gitignore` for Python and a license. Teammates are invited as collaborators
 from the very first moment.
 
-The license is the part most people skip and the one with the most
-consequences. A public repository with no license is not open source, because
-copyright applies by default and nobody may legally reuse the code. The
-recommended license is **MIT**, unless the team has a specific reason to choose
-another.
+The recommended licence is **MIT**.
 
 **References.** [First steps](github/first-steps.md) ·
 [Choosing a license](github/first-steps.md#choosing-a-license)
@@ -405,9 +378,8 @@ first move**. It is a parameter and not a constant buried in the code: a person
 needs a minute where a bot needs a second, and sometimes you want to remove it. It
 belongs to whoever runs the game, not to the rules, which remain pure functions.
 
-A one-player game needs something else. There is no opponent to end the game, and a
-bot that walks in circles always meets the limit per move. A maximum number of
-moves, or a total time per game, guarantees that every game ends. Hanoi uses both:
+A bot that walks in circles always meets the limit per move. A maximum number of moves,
+or a total time per game, guarantees that every game ends. Hanoi uses the second one:
 
 ```python
 @dataclass(frozen=True)
@@ -683,7 +655,7 @@ The first bot applies a practical rule about the game greedily: it scores every
 legal move by how close it seems to leave the game to the goal, plays the
 highest-scoring one and looks no further.
 
-Such a bot soon trips over two problems typical of one-player games. It **walks in
+Such a bot soon trips over two problems. It **walks in
 circles**, because the best-scoring move is often undoing the previous one, so it
 needs to remember where it has been. And it falls into **dead ends**, because many
 games require moving away from the goal in order to reach it.
@@ -1047,10 +1019,6 @@ Almost everything is solved by catching exceptions and validating the move. The 
 case is the bot that **never finishes**: Python cannot stop a stuck function from
 outside, so it has to run in another process, which is killed when time runs out.
 
-This behaviour is demonstrated with tests and with deliberately broken bots: one
-that fails, one that cheats, one that walks in circles and one that hangs. Each must
-lose only its own games while the run reaches the end.
-
 **References.** [Testing](python-library/testing.md) ·
 [The evaluation](../game/advanced/evaluation.md)
 
@@ -1092,20 +1060,13 @@ A workflow runs the evaluation every time a pull request is merged into `main`, 
 well as once a week, and it also accepts a manual launch through
 `workflow_dispatch`.
 
-The result needs somewhere to be stored, and it cannot be `main`: it is protected,
-and a workflow should not skip the rule the whole team follows. This repository's
-solution is a **separate branch, `scores`**, which only contains the ranking. The
-workflow writes there, nobody has to approve anything, and the history of `main`
-keeps only the real changes.
+The result is stored in a **separate branch, `scores`**, because `main` is protected
+([why](github/actions.md#why-a-separate-branch)). Two things to know:
 
-There are two traps worth knowing about in advance:
-
-- **A commit created by a workflow with its default token emits no `push` event.**
-  The Pages deployment never finds out that a new ranking exists, so it must also
-  listen for the evaluation workflow finishing, through `workflow_run`.
-- **The bots are other people's code.** The job that runs them must not have write
-  permission on the repository. One job plays the games and another one, which runs
-  no bot, stores the result.
+- Pages does not notice the commit of another workflow: it has to listen to
+  `workflow_run`.
+- The job that runs the bots must not have write permission. Another one stores the
+  result.
 
 **References.** [GitHub Actions](github/actions.md) ·
 [When the site does not redeploy](github/pages.md#when-the-site-does-not-redeploy)

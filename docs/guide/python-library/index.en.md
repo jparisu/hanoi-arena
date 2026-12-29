@@ -61,9 +61,3 @@ What that step buys: any part of the project — and anyone outside it — can w
     Quick answers to the usual doubts.
 
 </div>
-
-!!! tip "See the result"
-    Every technique on these pages is applied in this repository. The
-    [The game](../../game/index.md) section is the result: the reference manual
-    of `hanoiarena`, with API blocks generated from the very docstrings this
-    section teaches you to write.

@@ -97,50 +97,9 @@ de una página en blanco.
 
 ### La plantilla por defecto
 
-Va en **`.github/pull_request_template.md`**. Todo PR abierto contra el
-repositorio empieza con su contenido, así que debe ser la del caso más
-frecuente: aquí, el envío de un jugador nuevo. La de este repositorio,
-completa:
-
-```markdown
-<!--
-Default PR template: a NEW PLAYER submission — which is what nearly every pull
-request here is. Not adding a player? Append ?template=other.md to the PR URL,
-or just replace this with a description of your change.
--->
-
-## New player: <!-- your bot's name -->
-
-**Author:** <!-- your GitHub handle -->
-**Strategy in one sentence:** <!-- what does your bot do? -->
-
-### Submission checklist
-
-- [ ] Added a single file `players/custom/<my_bot>.py`.
-- [ ] Added **exactly one** entry to `players/custom/players.yaml` (`file` and `class`).
-- [ ] The class subclasses `hanoiarena.player.Player`.
-- [ ] `get_name`, `get_authors`, `get_description` and `get_icon` are implemented.
-- [ ] The name is **unique**: no other player uses it, submitted or built-in.
-- [ ] The icon is a **single** emoji.
-- [ ] `choose_move(self, state) -> (from_peg, to_peg)` returns a **legal** move on every level.
-- [ ] The strategy is my own: it does not import the solver or another player.
-- [ ] No external dependencies beyond the standard library and `hanoiarena`.
-- [ ] No network / filesystem / subprocess / `eval` / `exec`.
-- [ ] `pytest tests/test_custom_players.py` is green, and I have seen its score with
-      `hanoi-evaluate --player <name>`.
-
-### Maintainer review (acceptance criteria)
-
-- [ ] **Design** — one file in `players/custom/` + one manifest entry, minimal.
-- [ ] **Correctness** — CI green, **Custom players** included.
-- [ ] **No malware** — code read in full; nothing suspicious.
-
-<!--
-A player that fails or runs out of time will not be merged — robustness is the
-submitter's responsibility. See CONTRIBUTING.md and
-https://hanoi-arena.readthedocs.io/en/latest/en/game/upload-a-bot/submit-a-player/
--->
-```
+Va en **`.github/pull_request_template.md`**. Todo PR abierto contra el repositorio
+empieza con su contenido, así que debe ser la del caso más frecuente. Aquí es
+[el envío de un jugador nuevo](https://github.com/jparisu/hanoi-arena/blob/main/.github/pull_request_template.md).
 
 Dos detalles que merece la pena copiar:
 
@@ -162,33 +121,9 @@ https://github.com/jparisu/hanoi-arena/compare/main...tu-usuario:fix-typo?templa
 ```
 
 Como eso es fácil de pasar por alto, el caso mayoritario va en la plantilla por
-defecto y el resto en el directorio. Este repositorio incluye
-`.github/PULL_REQUEST_TEMPLATE/other.md` para los PRs que no añaden un jugador:
-
-```markdown
-<!--
-Template for a pull request that is NOT a new player (engine, docs, web, CI).
-Select it by appending ?template=other.md to the PR URL.
--->
-
-## What does this PR do?
-
-<!-- A short description of the change. -->
-
-## Type
-
-- [ ] Bug fix
-- [ ] Library / engine change
-- [ ] Docs
-- [ ] Web app
-- [ ] CI / tooling
-
-## Checklist
-
-- [ ] `pytest` passes locally.
-- [ ] `ruff check .` and `mypy` are clean.
-- [ ] Docs updated if behavior changed.
-```
+defecto y el resto en el directorio. Este repositorio tiene
+[`other.md`](https://github.com/jparisu/hanoi-arena/blob/main/.github/PULL_REQUEST_TEMPLATE/other.md)
+para los PRs que no añaden un jugador.
 
 ### Escribir una lista de comprobación que sirva
 
@@ -204,12 +139,6 @@ Select it by appending ?template=other.md to the PR URL.
   leerse, lo cual es peor que no tener lista.
 - **Di qué hace que un PR se *rechace*, no solo qué lo hace completo.** La última
   sección de la plantilla de jugadores es la puerta de aceptación, por escrito.
-
-!!! info "Las plantillas de issue funcionan igual"
-    `.github/ISSUE_TEMPLATE/*.md` prerrellena los issues nuevos y, a diferencia de
-    las plantillas de PR, GitHub *sí* muestra un selector cuando hay más de una.
-    Este repositorio tiene tres: informe de error, idea de jugador e informe de
-    conducta.
 
 ---
 

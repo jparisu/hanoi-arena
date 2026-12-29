@@ -117,19 +117,6 @@ Reincorporar una rama a `main` es una **fusión** (*merge*). Hay dos formas:
   puede simplemente deslizar el puntero de `main` hasta el último commit de la
   rama. No se crea ningún commit nuevo; el historial se mantiene lineal.
 
-```mermaid
-gitGraph
-    commit id: "Old commits in main"
-    commit id: "Last commit in main"
-    branch new-branch
-    commit id: "Commit 1 in new-branch"
-    commit id: "..."
-    commit id: "Commit N in new-branch"
-    checkout main
-    merge new-branch
-    commit id: "New commits in main"
-```
-
 - **Commit de fusión.** Si *ambas* ramas ganaron commits (como en el diagrama de
   arriba), Git crea un nuevo **commit de fusión** con **dos padres**, que vuelve
   a unir las dos líneas de historial.
@@ -159,24 +146,10 @@ muestra cómo resolver uno.
 
 ## Historial
 
-Encadenar commits produce el **historial** del proyecto: la historia de cómo
-llegó a su estado actual. Un buen historial es un activo: permite que un
-compañero (o tú, dentro de seis meses) entienda *por qué* el código es como es.
-
-Lo que hace que un historial sea fácil de leer:
-
-- **Commits atómicos.** Cada commit hace una cosa coherente, de modo que puede
-  entenderse, revisarse o revertirse por sí solo.
-- **Mensajes con sentido.** Un mensaje como `feat(players): add the greedy bot` dice qué cambió
-  y por qué; `stuff` o `fix2` no.
-- **Una forma ordenada.** Las ramas de vida corta que se fusionan limpiamente
-  son más fáciles de seguir que una maraña de ramas de larga duración.
-
-!!! tip
-    Los mensajes de commit y la higiene del historial se tratan como tema de
-    flujo de trabajo en la [sección de GitHub](../github/workflow.md), porque en
-    la práctica es ahí donde un historial limpio da sus frutos: en los pull
-    requests y la revisión de código.
+Encadenar commits produce el **historial** del proyecto. Un buen historial permite que
+un compañero (o tú, dentro de seis meses) entienda *por qué* el código es como es. Cómo
+escribir buenos commits está en
+[Flujo de trabajo](../github/workflow.md#buenas-practicas-de-commit).
 
 ---
 

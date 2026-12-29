@@ -75,35 +75,6 @@ unos cuantos números.
 
 ---
 
-## Qué te da un plan gratuito, y qué te quita
-
-Las dos rutas de esta sección son gratuitas. Lo son de maneras distintas, y las
-diferencias son justo las que te van a sorprender durante una demostración.
-
-**Un servicio estático** (GitHub Pages) no tiene apenas piezas móviles. No se
-duerme, no arranca en frío y no hay nada que se pueda caer. El coste se paga
-una vez, al cargar: todo lo que la página necesita tiene que descargarse antes
-de que funcione. Para una página con Pyodide eso es una espera real —varios
-segundos en la primera visita— y conviene enseñar un indicador de carga en
-lugar de una pantalla en blanco.
-
-**Un servicio dinámico** (Streamlit Community Cloud) te da un proceso, y un
-proceso gratuito es un proceso racionado:
-
-- se **duerme** tras un rato sin visitas, y la siguiente persona espera a que
-  despierte;
-- la CPU y la memoria están **limitadas**, y un bot caro puede llegar al tope;
-- **no hay disco persistente** — lo que la aplicación escriba desaparece en el
-  siguiente reinicio;
-- la URL está en el dominio de otro, y no es tuya.
-
-!!! tip "Dormirse es un problema de demostración, no técnico"
-    Abre tu aplicación un minuto antes de presentarla. Una aplicación despierta
-    va tan rápido como cualquier otra; una fría se pasa treinta segundos en una
-    pantalla de carga mientras alguien te mira.
-
----
-
 ## Dónde viven los datos cuando no hay base de datos
 
 Vas a querer guardar *algo* — un marcador, unos resultados, una partida. Sin
@@ -124,31 +95,10 @@ rama aparte, `scores`, para no mezclar resultados con código ni saltarse la
 protección de `main`, y el despliegue la copia junto a la página — mira
 [El marcador](../../game/advanced/scoreboard.md).
 
-Compartir estado *entre visitantes distintos* es lo único que ninguna de estas
-opciones hace. Si dos personas tienen que ver los movimientos de la otra en
-tiempo real, necesitas un servidor, y eso es un proyecto mucho mayor que este.
+Ninguna de estas opciones comparte datos *entre visitantes distintos*: para eso hace
+falta un servidor.
 
 ---
-
-## Las dos rutas
-
-<div class="grid cards" markdown>
-
-- [**Streamlit**](streamlit/index.md) — escribe toda la aplicación en Python.
-  Sin HTML, sin JavaScript. Dinámica: necesita un proceso, y en el plan
-  gratuito ese proceso se duerme.
-- [**Web estática**](static-web/index.md) — HTML, CSS y JavaScript en una
-  carpeta, y opcionalmente tu Python mediante Pyodide. Estática: nada que se
-  duerma, nada que pagar, pero el navegador hace todo el trabajo.
-
-</div>
-
-Elige **Streamlit** si tu equipo escribe Python y nada más, y quieres algo en
-pantalla hoy mismo. Elige **estática** si quieres una URL siempre instantánea,
-o estás dispuesto a escribir algo de JavaScript para conseguirla.
-
-Las dos son respuestas reales. Ninguna es más correcta que la otra, y la página
-[Aplicación web](index.md) tiene la comparación lado a lado.
 
 !!! note "Elijas lo que elijas, la lógica se queda en la librería"
     La aplicación es una **cáscara**. Dibuja el tablero, lee los clics y llama

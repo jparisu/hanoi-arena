@@ -5,12 +5,6 @@ objetos, funciones y métodos que quien la usa debe tocar. Todo lo demás es un
 detalle de implementación que eres libre de cambiar. Diseñar bien esa *cara* es
 lo que separa una librería que da gusto usar de otra con la que se pelea.
 
-!!! tip "La parte que ya existe"
-    Todo lo que viene abajo está ilustrado con código real y en producción. La
-    página de [API de jugador](../../game/upload-a-bot/player-api.md) es el contrato
-    público actual de `hanoiarena`. Lee esta página para el *porqué* de una API, y
-    aquella para el *qué* ofrece hoy la librería.
-
 ---
 
 ## Qué es aquí una API
@@ -184,19 +178,6 @@ def create(cls, seed: int) -> Player:
     return cls()
 ```
 
-Las dos elecciones existen por lo que necesita *quien llama*:
-
-- **La identidad como método de clase** permite a la evaluación, a la documentación y
-  a la página web etiquetar a un jugador **sin construir uno**. Crear un objeto solo
-  para preguntarle su nombre es un coste sorprendente y un modo de fallo
-  sorprendente.
-- **Una fábrica `create(seed)`** le da a quien llama una única vía de
-  construcción uniforme. La alternativa —un parámetro `seed` en cada `__init__`—
-  mete una preocupación de la evaluación en la firma que tiene que escribir cada autor,
-  y obliga a quien llama a inspeccionar firmas para averiguar qué clase acepta
-  qué. La implementación por defecto ignora la semilla, así que un bot
-  determinista no escribe nada.
-
 ### Descubrimiento: una lista explícita gana a un escaneo de carpeta
 
 `hanoiarena` encuentra jugadores mediante listas editadas a mano. Hay dos, una para
@@ -228,39 +209,13 @@ listas. El registro se niega a guardar un nombre repetido, y la comprobación de
 bots enviados carga las dos listas en modo estricto, de modo que un duplicado pone en
 rojo el pull request en lugar de desaparecer con un aviso.
 
-!!! tip "La regla general"
-    Cuando una decisión de diseño no sea obvia, deja escrito el *porqué* en el
-    docstring del módulo. `hanoiarena/player.py` empieza con unas treinta líneas que
-    explican las decisiones de arriba. A la siguiente persona
-    que lo toque —muy posiblemente tú— no le hará falta volver a deducirlas.
-
 ---
 
 ## Documentar la API automáticamente
 
-Una referencia de API escrita a mano se queda desfasada enseguida: alguien
-renombra un parámetro y la página sigue mostrando el antiguo. La solución es
-generar la página **a partir de los docstrings**, para que solo haya una copia de
-la verdad.
-
-[mkdocstrings](https://mkdocstrings.github.io/) hace eso en MkDocs. Una directiva
-dentro de una página:
-
-```markdown
-::: hanoiarena.game
-```
-
-renderiza la firma, las anotaciones de tipo, la tabla de argumentos y el código
-fuente de cada objeto. Así se construye la
-[Referencia de la API](../../game/advanced/api.md) de este proyecto.
-
-Dos hábitos hacen que la página generada merezca leerse:
-
-- **Escribe los docstrings con un estilo consistente.** Este proyecto usa el
-  estilo Google mostrado arriba (`Args:`, `Returns:`, `Raises:`), declarado una
-  sola vez en `mkdocs.yml`.
-- **Documenta el *porqué*, no la firma.** La firma ya está en la página. Lo que
-  quien lee no puede ver es por qué existe el parámetro.
+Una referencia escrita a mano se queda desfasada. La solución es generarla a partir de
+los docstrings: véase
+[MkDocs](../documentation/mkdocs.md#paginas-de-api-desde-los-docstrings).
 
 ---
 

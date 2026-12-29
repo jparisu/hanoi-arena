@@ -17,11 +17,8 @@ time a change is merged.
 
 ## The games
 
-| Level | Pegs | Discs | Start | Games |
-|---|---|---|---|---|
-| `easy` | 3 | 4 | the whole tower | 3 |
-| `medium` | 4 | 6 | the whole tower | 3 |
-| `hard` | 4 | 7 | random | 50 |
+Every bot plays 3 games on `easy`, 3 on `medium` and 50 on `hard`
+([the levels](../rules.md#the-levels)).
 
 In `easy` and `medium` the start is always the same, and a few games are enough. In
 `hard`, a **seed** decides each start. All the bots get the same ones, and they change in
@@ -31,53 +28,22 @@ every official evaluation.
 
 ## The limits
 
-| Limit | Default | What it covers |
-|---|---|---|
-| Per move | 1 s | each call to `choose_move`, the first one included |
-| Construction | 1 s | `create(seed)` |
-| Total | 30 s | the whole game |
+A bot has 1 s per move, 1 s to be built and 30 s per game
+([details](../upload-a-bot/player-api.md#the-limits)).
 
 Going over any of them ends **that** game with a 0. People have
 [other limits](web.md#the-time), which they can change.
-
-!!! warning "The official time is measured on GitHub"
-    Its servers are usually slower and more variable than a laptop. A bot that barely
-    fits on your machine may run out of time there.
 
 ---
 
 ## A bad bot never breaks the evaluation
 
-A bot may hang, crash or return anything at all. Its game ends, the reason is written
-down and the evaluation goes on:
+A bot may hang, crash or return anything at all. Its game ends with a 0,
+[the reason](../upload-a-bot/player-api.md#results) is written down and the evaluation
+goes on.
 
-| Result | What happened |
-|---|---|
-| `solved` | the game is solved: the only one that gives points |
-| `move_timeout` | one move took too long |
-| `total_timeout` | the whole game took too long |
-| `illegal_move` | the bot returned something that is not a legal move |
-| `error` | `choose_move` raised an exception, or the process died |
-| `build_timeout` | `create` took too long |
-| `build_error` | `create` raised an exception |
-
-All of them except `solved` and `total_timeout` are **failures**. `total_timeout` is not:
-the bot plays badly, but within the rules.
-
-??? info "How a bot that hangs is stopped"
-    Each game is played in **its own process**. Python cannot stop a thread that does
-    not answer, but it can kill a process.
-
-    The process of the bot writes what it is doing, and since when, in shared memory,
-    and the main process watches it. As soon as a limit is passed, it kills it. A bot
-    that hangs costs a little over one second, not the whole game.
-
-    There is one process per game, not per move, so that the bot can remember its plan
-    from one move to the next.
-
-    Windows lacks the mechanism used here (`fork`). There, games are played in the main
-    process: a slow move also ends the game, but an endless loop blocks the program.
-    Stop it with Ctrl+C.
+!!! note "On Windows"
+    An endless loop in a bot blocks the program. Stop it with Ctrl+C.
 
 ---
 
@@ -163,15 +129,6 @@ flowchart LR
    scores. The `main` branch never contains results.
 3. When it ends well, the **Pages** workflow publishes the site with the file of that
    branch.
-
-!!! info "Why a separate branch"
-    `main` is protected: nobody writes to it without a pull request, and neither does an
-    automatic action. With a branch just for the scores, the action can publish without
-    breaking that rule, and the history of results does not mix with the history of the
-    code.
-
-    Besides, the job that runs the bots **cannot write** to the repository. A different
-    one writes, and it never runs the code of the bots.
 
 ---
 

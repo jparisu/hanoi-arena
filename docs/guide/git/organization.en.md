@@ -114,19 +114,6 @@ Bringing a branch back into `main` is a **merge**. There are two shapes:
   can simply slide the `main` pointer forward to the branch's latest commit. No
   new commit is created; the history stays linear.
 
-```mermaid
-gitGraph
-    commit id: "Old commits in main"
-    commit id: "Last commit in main"
-    branch new-branch
-    commit id: "Commit 1 in new-branch"
-    commit id: "..."
-    commit id: "Commit N in new-branch"
-    checkout main
-    merge new-branch
-    commit id: "New commits in main"
-```
-
 - **Merge commit.** If *both* branches gained commits (as in the diagram above),
   Git creates a new **merge commit** with **two parents**, tying the two lines
   of history back together.
@@ -155,23 +142,9 @@ an error — the [Example](example.md) page walks through resolving one.
 
 ## History
 
-Chaining commits produces the project's **history** — the story of how it
-reached its current state. A good history is an asset: it lets a teammate (or
-you, in six months) understand *why* the code looks the way it does.
-
-What makes a history easy to read:
-
-- **Atomic commits.** Each commit does one coherent thing, so it can be
-  understood, reviewed or reverted on its own.
-- **Meaningful messages.** A message like `feat(players): add the greedy bot` says what
-  changed and why; `stuff` or `fix2` does not.
-- **A tidy shape.** Short-lived branches that merge back cleanly are easier to
-  follow than a tangle of long-running branches.
-
-!!! tip
-    Commit messages and history hygiene are covered as a workflow topic in the
-    [GitHub section](../github/workflow.md), because in practice that is where a
-    clean history pays off: in pull requests and code review.
+Chaining commits produces the **history** of the project. A good history lets a
+teammate (or you, in six months) understand *why* the code is the way it is. How to
+write good commits is in [Workflow](../github/workflow.md#commit-best-practices).
 
 ---
 

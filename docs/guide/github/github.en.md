@@ -65,10 +65,6 @@ practical. The ones this guide uses are:
   repository — this is how the playable Hanoi Arena page is published. Covered in
   [GitHub Pages](pages.md).
 
-Each of these gets its own page later in the section. This very repository,
-`hanoi-arena`, uses all of them, and is referenced throughout as a live
-example.
-
 ---
 
 ## Alternatives

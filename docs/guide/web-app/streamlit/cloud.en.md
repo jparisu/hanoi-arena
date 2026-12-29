@@ -121,22 +121,6 @@ shape; see [The scoreboard](../../../game/advanced/scoreboard.md).
 
 ---
 
-## When to move off it
-
-Three signals, in increasing order of seriousness:
-
-- **The wake-up delay is unacceptable.** Then you want something static, which
-  never sleeps: [GitHub Pages](../../github/pages.md).
-- **You are fighting the resource cap.** Do the expensive work in CI, publish
-  the result, and let the app read it.
-- **You need a real backend** — accounts, a shared database, live multiplayer.
-  That is a different project, and a free tier will not carry it.
-
-For a one-player turn-based game, none of these should arrive. The whole game fits comfortably inside a free process, or inside the
-visitor's browser.
-
----
-
 **Next:** [Building the app](building.md) — the script this deploys.
 
 **Also:** [Static web](../static-web/index.md) · [Repository configuration](../../github/repository-configuration.md)

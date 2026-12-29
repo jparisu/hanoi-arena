@@ -42,7 +42,7 @@ Los resultados **no** están en `main`: viven en la rama
 | 🐿️ `greedy` | mira un movimiento por delante y evita posiciones repetidas | una heurística ingenua: sirve en partidas pequeñas |
 | 🪆 `recursive` | la recursión de los libros, como si solo hubiera 3 postes | perfecto con 3 postes, derrochador con 4 |
 
-A propósito, **no hay ningún bot perfecto**. Jugar bien con 4 postes es el
+A propósito, ninguno es perfecto. Jugar bien con 4 postes es el
 [reto abierto](../rules.md#como-de-grande-es-el-juego).
 
 ---

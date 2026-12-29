@@ -11,21 +11,6 @@ del proyecto mediante [Pyodide](pyodide.md).
 
 ---
 
-## Qué sirve un host estático
-
-```mermaid
-flowchart LR
-    R["📁 Tu carpeta web/"] --> H["📄 Host estático"]
-    H --> B["🌐 El navegador<br/>de quien visita"]
-    B --> J["⚡ JavaScript"]
-    B --> P["🐍 Python vía Pyodide"]
-```
-
-El servidor solo reparte archivos. Todo lo que *hace* algo se ejecuta al otro
-lado, en el navegador.
-
----
-
 ## Las páginas
 
 <div class="grid cards" markdown>
@@ -45,14 +30,6 @@ lado, en el navegador.
     lógica dos veces.
 
 </div>
-
----
-
-## Publicarla
-
-Un sitio estático necesita un host estático, y el que viene con tu repositorio es
-gratis: **[GitHub Pages](../../github/pages.md)**. Esa página cubre la rama
-`gh-pages`, el flujo de despliegue y la URL publicada.
 
 ---
 

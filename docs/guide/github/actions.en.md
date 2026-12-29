@@ -260,18 +260,8 @@ jobs:
 `nav` — into a failed build. Catching those in CI is the whole point; see
 [MkDocs](../documentation/mkdocs.md).
 
-!!! warning "Do not path-filter a required check"
-    The `pull_request` trigger here is **not** filtered to `docs/**`, and that is
-    deliberate.
-
-    A workflow that is a *required status check* but does not run leaves its check
-    permanently in the "Expected" state — and an expected check that never arrives
-    blocks the merge **forever**. A player submission touches only
-    `players/custom/`, so a `docs/**` filter here would make every single one of
-    those PRs impossible to merge. Always running it is cheaper than the confusion.
-
-    For the same reason, `custom-players.yml` filters its `push` trigger by path, but
-    not its `pull_request` one.
+The `pull_request` trigger has no path filter on purpose: a required check that does
+not run [blocks the merge](repository-configuration.md#required-status-checks).
 
 ---
 
@@ -441,17 +431,6 @@ needs, for as short a time as possible. The details that make it work:
   command.
 - **`git reset --soft FETCH_HEAD`** places the new commit after the last one of the
   branch, without bringing its files. That is how the history is kept.
-- **`timeout-minutes: 350` is a calculation, not a guess.** Each game has a limit of
-  30 s. In the worst case, a bot spends 30 s in each of its 56 games: 28 minutes. Almost
-  six hours, the most GitHub allows, is room for 12 bots like that, and a normal one
-  takes a few seconds.
-
-!!! danger "Never write a CI-skip marker in an automated commit"
-    Putting `[skip ci]` in a commit message suppresses the `push` and `pull_request`
-    workflows of that commit, **all** of them, not just the one you had in mind. It is
-    enough for the text to appear in the message, even if only to talk about it. That
-    is why the message here is a plain `chore(scores): evaluate` and the evaluated
-    commit.
 
 ---
 

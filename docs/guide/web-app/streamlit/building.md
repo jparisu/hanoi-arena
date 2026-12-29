@@ -13,11 +13,9 @@ Eso abre un navegador en `localhost:8501`. Guarda el archivo y la página se
 recarga sola — el ciclo de editar y ver es inmediato, y esa es la mayor parte
 de por qué merece la pena usar Streamlit.
 
-!!! note "Este repositorio no tiene una aplicación Streamlit"
-    La página de Hanoi Arena es un [sitio estático](../static-web/index.md). El
-    código de abajo está escrito contra la API pública de este proyecto para
-    que sea concreto, pero es una ilustración de la técnica, no un archivo que
-    vayas a encontrar en el repositorio.
+!!! note "Este repositorio no usa Streamlit"
+    Su página es un [sitio estático](../static-web/index.md). El código de abajo es solo un
+    ejemplo.
 
 ---
 
@@ -222,22 +220,10 @@ con `type(registro.get(nombre)).create(seed)` y guárdalo en `st.session_state`.
 
 ## La aplicación es una cáscara
 
-Esta es la parte que importa para el proyecto, no solo para Streamlit.
-
-```mermaid
-flowchart LR
-    A["app.py<br/>widgets, maquetación, clics"] -->|llama a| B["tu paquete<br/>reglas, jugadores"]
-    B -->|nuevo estado| A
-```
-
 `app.py` puede contener: llamadas a widgets, maquetación y la traducción de un
 clic a un movimiento. **No** puede contener: las reglas, la fórmula de la
 puntuación ni un bot. Eso vive en el paquete, que es también lo que importan los
 tests, la evaluación y los bots de los demás.
-
-La prueba es sencilla: si borrases `app.py`, ¿podrías seguir jugando una
-partida completa desde un prompt de Python? Si no, la lógica se ha filtrado a
-la interfaz.
 
 ---
 
@@ -255,19 +241,8 @@ tu-proyecto/
 `app.py` en la raíz es una convención, y
 [Streamlit Community Cloud](cloud.md) lo buscará ahí.
 
-`requirements.txt` no es la misma lista que las dependencias de tu
-`pyproject.toml`. Es lo que el servicio instala para ejecutar la aplicación, así
-que necesita Streamlit *y* tu propio paquete:
-
-```text
-streamlit>=1.36
-git+https://github.com/<tu-usuario>/<tu-proyecto>@main
-```
-
-Instalar tu propio paquete desde Git —en lugar de copiar el código junto a
-`app.py`— es lo que mantiene cierta la promesa de "una sola fuente de verdad"
-también en el despliegue, y no solo en tu portátil. Mira
-[Instalación y uso](../../python-library/installation-and-usage.md).
+`requirements.txt` es lo que instala el servicio, y va aparte de `pyproject.toml`. Mira
+[Dependencias](cloud.md#dependencias).
 
 ---
 

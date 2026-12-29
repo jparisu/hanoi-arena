@@ -105,41 +105,13 @@ Then add that key a second time on GitHub, as a **Signing Key**, in
 
 ## Pull request
 
-Once your branch is pushed, open a **pull request** (PR) to propose merging it
-into `main`. On GitHub, pushing a new branch shows a **"Compare & pull request"**
-button; from the command line the push output prints a link that opens the same
-form.
-
-A good pull request:
-
-- has a **clear title** and a **description** of what changed and why;
-- **links the issue** it resolves with `Closes #12`, so the issue closes
-  automatically on merge (see [First steps](first-steps.md#issues-and-pull-requests));
-- is **small enough to review** — a focused PR gets better review than a huge
-  one.
-
-Opening the PR is what triggers the automated checks
-([GitHub Actions](actions.md)): in this repository that means `ruff`, `mypy` and
-`pytest` on three Python versions, a quick trial evaluation, a separate check for
-submitted bots, and a strict documentation build — all against your branch, all
-reported back on the PR.
-
-Pull requests have a page of their own: see
-[**Pull requests**](pull-requests.md) for templates, review mechanics and merge
-strategies.
+Once your branch is pushed, open a **pull request** (PR) to propose merging it into
+`main`. The checks run by themselves and somebody else reviews it.
+[**Pull requests**](pull-requests.md) explains how to open, describe and review one.
 
 ---
 
-## Review and merge
-
-A pull request is a **conversation**, not a formality:
-
-1. A teammate **reviews** the diff, leaving comments on specific lines and either
-   **approving** or **requesting changes**.
-2. You respond by pushing more commits to the same branch — the PR updates
-   automatically — until the reviewer is satisfied and the checks are green.
-3. The PR is **merged** into `main`, usually with the **"Squash and merge"** or
-   **"Merge"** button.
+## After the merge
 
 After the merge, bring the change back to your local `main` and delete the
 finished branch:

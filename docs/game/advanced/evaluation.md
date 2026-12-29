@@ -17,11 +17,8 @@ cada vez que se fusiona un cambio.
 
 ## Las partidas
 
-| Nivel | Postes | Discos | Salida | Partidas |
-|---|---|---|---|---|
-| `easy` | 3 | 4 | la torre completa | 3 |
-| `medium` | 4 | 6 | la torre completa | 3 |
-| `hard` | 4 | 7 | aleatoria | 50 |
+Cada bot juega 3 partidas en `easy`, 3 en `medium` y 50 en `hard`
+([los niveles](../rules.md#los-niveles)).
 
 En `easy` y `medium` la salida es siempre la misma, y bastan pocas partidas. En `hard`,
 una **semilla** decide cada salida. Todos los bots reciben las mismas, y cambian en cada
@@ -31,53 +28,21 @@ evaluación oficial.
 
 ## Los límites
 
-| Límite | Por defecto | Qué cubre |
-|---|---|---|
-| Por movimiento | 1 s | cada llamada a `choose_move`, también la primera |
-| Construcción | 1 s | `create(seed)` |
-| Total | 30 s | la partida entera |
+Un bot tiene 1 s por movimiento, 1 s para construirse y 30 s por partida
+([detalles](../upload-a-bot/player-api.md#los-limites)).
 
 Pasarse de cualquiera termina **esa** partida con un 0. Las personas tienen
 [otros límites](web.md#el-tiempo), que pueden cambiar.
-
-!!! warning "El tiempo oficial se mide en GitHub"
-    Sus servidores suelen ser más lentos y más variables que un portátil. Un bot que
-    va justo en tu máquina puede agotar el tiempo allí.
 
 ---
 
 ## Un mal bot nunca rompe la evaluación
 
-Un bot puede colgarse, fallar o devolver cualquier cosa. Su partida termina, se anota
-el motivo y la evaluación continúa:
+Un bot puede colgarse, fallar o devolver cualquier cosa. Su partida termina con un 0, se
+anota [el motivo](../upload-a-bot/player-api.md#resultados) y la evaluación continúa.
 
-| Resultado | Qué ha pasado |
-|---|---|
-| `solved` | la partida está resuelta: es el único que da puntos |
-| `move_timeout` | un movimiento ha tardado demasiado |
-| `total_timeout` | la partida entera ha tardado demasiado |
-| `illegal_move` | el bot ha devuelto algo que no es un movimiento legal |
-| `error` | `choose_move` ha lanzado una excepción, o el proceso ha muerto |
-| `build_timeout` | `create` ha tardado demasiado |
-| `build_error` | `create` ha lanzado una excepción |
-
-Todos menos `solved` y `total_timeout` son **fallos**. `total_timeout` no lo es: el bot
-juega mal, pero respeta las reglas.
-
-??? info "Cómo se detiene a un bot que se cuelga"
-    Cada partida se juega en **su propio proceso**. Python no puede parar un hilo que
-    no responde, pero sí puede matar un proceso.
-
-    El proceso del bot apunta qué está haciendo y desde cuándo en una memoria
-    compartida, y el proceso principal la vigila. En cuanto se pasa un límite, lo
-    mata. Un bot colgado cuesta algo más de un segundo, no la partida entera.
-
-    Es un proceso por partida, y no por movimiento, para que el bot pueda recordar su
-    plan de un movimiento al siguiente.
-
-    Windows no tiene el mecanismo que se usa (`fork`). Allí las partidas se juegan en
-    el proceso principal: un movimiento lento también termina la partida, pero un
-    bucle infinito bloquea el programa. Se para con Ctrl+C.
+!!! note "En Windows"
+    Un bucle infinito de un bot bloquea el programa. Se para con Ctrl+C.
 
 ---
 
@@ -163,15 +128,6 @@ flowchart LR
    puntuaciones. La rama `main` nunca contiene resultados.
 3. Cuando termina bien, el workflow **Pages** publica la web con el archivo de esa
    rama.
-
-!!! info "Por qué una rama aparte"
-    `main` está protegida: nadie escribe en ella sin un pull request, tampoco una
-    acción automática. Con una rama solo para las puntuaciones, la acción puede
-    publicar sin saltarse esa norma, y el historial de resultados no se mezcla con el
-    del código.
-
-    Además, el trabajo que ejecuta los bots **no puede escribir** en el repositorio.
-    Escribe otro distinto, que nunca ejecuta código de los bots.
 
 ---
 

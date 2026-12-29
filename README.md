@@ -108,24 +108,10 @@ other:
 | `greedy` | looks one move ahead and avoids visited positions | weak with 4 pegs |
 | `recursive` | the textbook recursion | perfect with 3 pegs, wasteful with 4 |
 
-There is deliberately **no perfect bot**: playing well with 4 pegs is the open
-challenge.
-
 ## Add your own bot (by Pull Request)
 
-1. Copy [`players/builtin/random.py`](players/builtin/random.py) to
-   `players/custom/<your_bot>.py`.
-2. Subclass [`Player`](src/hanoiarena/player.py), fill in `get_name` / `get_authors` /
-   `get_description` / `get_icon`, and implement
-   `choose_move(state) -> (from_peg, to_peg)`.
-3. Add one entry to
-   [`players/custom/players.yaml`](players/custom/players.yaml) — just `file`
-   and `class`.
-4. Open a PR — CI checks the bot. One that fails, hangs, or reuses the name of
-   another bot cannot be merged.
-
-Full guide: [CONTRIBUTING.md](CONTRIBUTING.md) ·
-[docs](https://hanoi-arena.readthedocs.io/en/latest/en/game/upload-a-bot/submit-a-player/).
+Add one Python file and one manifest entry, and open a pull request:
+[CONTRIBUTING.md](CONTRIBUTING.md) · [step-by-step guide](https://hanoi-arena.readthedocs.io/en/latest/en/game/upload-a-bot/submit-a-player/).
 
 ## Repository layout
 

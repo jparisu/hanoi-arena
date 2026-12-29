@@ -95,12 +95,6 @@ Reading the diagram left to right:
 4. `git push` sends your commits to the **remote**, so others can see them; `git
    pull` brings their commits down to you.
 
-!!! tip "Why a staging area?"
-    The staging area feels like an extra step at first, but it is what lets you
-    craft clean commits: you can review exactly what will be recorded and split
-    unrelated changes into separate, meaningful commits instead of one big
-    dump.
-
 ---
 
 **Next:** [Organization](organization.md) — how commits, branches and history are actually structured.

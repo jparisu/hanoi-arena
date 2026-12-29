@@ -121,22 +121,8 @@ en su propia URL.
 - Cualquier otra rama o etiqueta puede **activarse** en **Versions**, y marcarse
   como oculta si quieres que se construya pero no aparezca en el selector.
 
-Las URL llevan la versión y el idioma:
-
-```text
-https://hanoi-arena.readthedocs.io/en/latest/game/upload-a-bot/player-api/
-                                   ^^  ^^^^^^
-                                   |   versión
-                                   idioma
-```
-
-El segmento de idioma está ahí porque Read the Docs entiende los proyectos
-multilingües — pero significa algo distinto de nuestro propio directorio de
-idioma. Read the Docs sirve un *proyecto*, y tiene un único ajuste de idioma para
-todo él. Todo lo que construye vive bajo ese único código. Dentro,
-`mkdocs-static-i18n` coloca sus propios idiomas.
-
-Así que hay **dos** segmentos de idioma, y se definen en sitios distintos:
+Las URL llevan el idioma del proyecto y la versión. Si además publicas en dos idiomas
+con MkDocs, el segundo añade otro segmento:
 
 ```text
 https://hanoi-arena.readthedocs.io/en/latest/game/rules/        <- página en español
@@ -146,10 +132,6 @@ https://hanoi-arena.readthedocs.io/en/latest/en/game/rules/     <- página en in
                                    idioma del proyecto en Read the Docs (panel)
 ```
 
-Nuestro idioma por defecto es el español, así que la construcción española se
-queda en la raíz del plugin y hereda el código del proyecto sin más. El inglés
-añade su propio `/en/` dentro.
-
 !!! tip "Decide el idioma del proyecto en Read the Docs al importarlo"
     El segmento exterior **no** está en este repositorio — es un campo del panel
     de Read the Docs, en **Admin → Settings → Language**. En este proyecto es el
@@ -157,11 +139,6 @@ añade su propio `/en/` dentro.
     funciona. Si tu documentación está solo en español, ponlo en español y las URL
     empezarán por `/es/`. Hazlo antes de compartir enlaces, porque cambiarlo después
     cambia todas las URL.
-
-Ese es el precio de construir los dos idiomas juntos. Ganas una sola construcción,
-un solo despliegue y un selector de idioma dentro de la página; no obtienes un
-*proyecto de traducción* aparte por idioma en Read the Docs. Para un sitio de este
-tamaño el selector vale más que la URL más limpia.
 
 ??? warning "Si publicas en dos idiomas: define `site_url` desde el entorno"
     Material construye los enlaces del selector de idioma a partir de la **ruta**

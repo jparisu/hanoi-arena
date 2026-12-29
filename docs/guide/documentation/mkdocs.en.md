@@ -206,13 +206,13 @@ plugins:
         python:
           paths: [src]
           options:
-            show_source: true
+            show_source: false
             show_root_heading: true
             docstring_style: google
 ```
 
-Then a single directive in any page renders an object's signature, type hints,
-argument table and a link to the source lines:
+Then a single directive in any page renders an object's signature, type hints and
+argument table:
 
 ```markdown
 ::: hanoiarena.player.Player
@@ -233,56 +233,10 @@ extra_css:
   - stylesheets/extra.css
 ```
 
-This project uses it for two things: giving mermaid diagrams enough contrast in
-both light and dark mode, and widening the content column so the workflow YAML
-blocks are not cramped. Keep it small — every rule you add is one the theme's
-next version can fight with.
-
 ---
 
 ## Two languages from one tree
 
-This site publishes in Spanish and English from a single `docs/` folder, using
-[mkdocs-static-i18n](https://ultrabug.github.io/mkdocs-static-i18n/). **You do
-not need this for your project** — one language is a perfectly good answer — but
-if you want two, this is how.
-
-The convention is a **filename suffix**: the default language keeps the
-unsuffixed file, and each extra language adds its own.
-
-| File | Language |
-|---|---|
-| `rules.md` | Spanish (the default language) |
-| `rules.en.md` | English |
-
-```yaml
-plugins:
-  - search
-  - i18n:
-      docs_structure: suffix
-      fallback_to_default: true
-      languages:
-        - locale: es
-          name: Español
-          default: true
-          build: true
-        - locale: en
-          name: English
-          build: true
-          nav_translations:
-            Reglas del juego: Game rules
-```
-
-Three things worth knowing before you start:
-
-- The `nav` is declared **once**, with the unsuffixed paths, and
-  `nav_translations` translates the sidebar titles.
-- `fallback_to_default: true` serves the default-language page when the
-  translation does not exist yet, so a half-translated site still builds.
-- Changing the default language **forces you to rename every file**, so pick it
-  at the start.
-
-!!! tip "Generated reference pages stay in English"
-    A page whose body comes from docstrings renders the same text in every
-    language. Translate the prose around it and say so in a short note, instead
-    of pretending the reference is bilingual.
+This site is published in Spanish and English with
+[mkdocs-static-i18n](https://ultrabug.github.io/mkdocs-static-i18n/). One language is
+enough for your project.

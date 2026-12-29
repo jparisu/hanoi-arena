@@ -1,8 +1,6 @@
 # API reference
 
-The public names of the `hanoiarena` package, **generated from the source** by
-[mkdocstrings](https://mkdocstrings.github.io/) every time this site is built. When a
-docstring changes, this page changes.
+The public names of the `hanoiarena` package.
 
 | Module | May a submitted bot use it? |
 |---|---|
@@ -73,9 +71,6 @@ How bots are discovered and looked up by name.
 
 Playing a game within limits, scoring it, and evaluating every bot.
 
-!!! warning "Not for bots"
-    Use it to try your bot from another file. A submitted bot may not import it.
-
 ::: hanoiarena.evaluation
 
 ---
@@ -84,9 +79,5 @@ Playing a game within limits, scoring it, and evaluating every bot.
 
 The exact solution. The evaluation uses it to score games, and the web page to give
 hints.
-
-!!! danger "Not for bots"
-    A submitted bot may not import this module: finding good moves is the exercise. An
-    automatic check rejects it.
 
 ::: hanoiarena.solver

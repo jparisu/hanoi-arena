@@ -20,8 +20,7 @@ La página está en inglés. Tiene un menú y tres pantallas: **Play** para juga
    postes, los discos y la salida: la torre, una aleatoria o la posición que quieras.
    Si la salida es aleatoria, la **semilla** decide cuál es.
 2. Elige quién juega: tú o cualquier bot.
-3. Pulsa **Start**. Hasta entonces los discos están ocultos, porque el reloj también
-   cuenta en el primer movimiento.
+3. Pulsa **Start**.
 4. Pulsa el poste de origen y después el de destino. También funcionan las teclas `1`
    a `4`, y `Esc` para cancelar.
 
@@ -68,28 +67,12 @@ reinicia el reloj.
 
 ## Cómo carga
 
-```mermaid
-flowchart LR
-    Z["🔨 build_web.py<br/>→ py.zip"] --> P["🐍 Pyodide<br/>arranca"]
-    P --> U["📦 descomprime<br/>e importa"]
-    U --> G["🔌 webglue.init()<br/>carga los bots"]
-    G --> J["🖱️ window.HANOI<br/>lo llama el JavaScript"]
-```
-
 1. `scripts/build_web.py` empaqueta la librería, la carpeta `players/` y el puente
    `webglue.py` en `web/py.zip`.
 2. En el navegador, `pyodide-bootstrap.js` arranca Pyodide, descarga `py.zip`, lo
    descomprime e importa `webglue`.
 3. `webglue.init()` lee los manifiestos y carga los bots.
 4. La página llama a `window.HANOI` para cada movimiento, pista y puntuación.
-
-Entre Python y JavaScript solo viajan **textos JSON**. Un estado es el resultado de
-[`State.to_dict()`][hanoiarena.game.State.to_dict] y un movimiento es una lista
-`[origen, destino]`.
-
-Los enlaces compartidos solo llevan la receta de la partida y los movimientos. Python
-los comprueba y los vuelve a jugar uno a uno: nadie puede inventarse una puntuación
-cambiando el enlace.
 
 ---
 

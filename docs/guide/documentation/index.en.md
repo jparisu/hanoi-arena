@@ -53,9 +53,3 @@ every pull request, and Read the Docs publishes it.
     Quick answers to the usual doubts.
 
 </div>
-
-!!! info "Two publishing targets, one repository"
-    This project publishes **two** sites: the playable web app on
-    [GitHub Pages](../github/pages.md) and these docs on Read the Docs. They are
-    different artifacts with different needs; the
-    [Read the Docs](readthedocs.md) page explains when to pick which.

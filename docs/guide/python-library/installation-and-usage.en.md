@@ -80,7 +80,7 @@ registry = load_players("hanoi-arena/players/builtin/players.yaml")
 print(registry.names())                  # ['random', 'greedy', 'recursive']
 
 result = play_game(type(registry.get("greedy")), create_state(LEVELS[0]))
-print(result.result, result.cost, result.optimal)   # solved 23 15
+print(result.result, result.cost, result.optimal)   # solved 37 26
 ```
 
 With no arguments, `load_players()` looks for the players next to the source code.
@@ -114,9 +114,6 @@ Two flags make this a *development* install:
 - **`.[dev]`** installs the package *plus* its `dev` extra (`pytest`, `ruff`,
   `mypy`), so you can run the suite right away (see [Testing](testing.md)). Use
   `.[docs]` to work on the documentation instead.
-
-This is exactly what the [`tests.yml` workflow](../github/actions.md#running-the-tests)
-does in CI, so a green local run means a green run on GitHub.
 
 The install also puts the project's console script on your `PATH`, courtesy of
 `[project.scripts]` in `pyproject.toml`:

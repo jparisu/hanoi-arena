@@ -88,7 +88,7 @@ Record everything currently staged as a new commit, with a message.
 $ git commit -m "feat(players): add the greedy bot"
 [main 9f3a1c2] feat(players): add the greedy bot
  1 file changed, 42 insertions(+)
- create mode 100644 players/custom/greedy.py
+ create mode 100644 players/builtin/greedy.py
 ```
 
 - `-m "…"` gives the message inline. Without it, Git opens an editor.
@@ -184,9 +184,9 @@ $ git checkout main
 $ git merge feature
 Updating c0680d3..9f3a1c2
 Fast-forward
- players/custom/greedy.py | 42 ++++++++++++++++++++++++++++++++++++++++++
+ players/builtin/greedy.py | 42 ++++++++++++++++++++++++++++++++++++++++++
  1 file changed, 42 insertions(+)
- create mode 100644 players/custom/greedy.py
+ create mode 100644 players/builtin/greedy.py
 ```
 
 If both branches changed the same lines, the merge stops with a **conflict** for

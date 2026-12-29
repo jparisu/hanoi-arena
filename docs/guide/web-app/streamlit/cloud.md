@@ -126,23 +126,6 @@ mira [El marcador](../../../game/advanced/scoreboard.md).
 
 ---
 
-## Cuándo dejarlo
-
-Tres señales, de menos a más grave:
-
-- **La espera al despertar es inaceptable.** Entonces quieres algo estático,
-  que nunca se duerme: [GitHub Pages](../../github/pages.md).
-- **Estás peleándote con el límite de recursos.** Haz el trabajo caro en CI,
-  publica el resultado y que la aplicación lo lea.
-- **Necesitas un backend de verdad** — cuentas, base de datos compartida,
-  multijugador en vivo. Eso es otro proyecto, y un plan gratuito no lo va a
-  sostener.
-
-Para un juego por turnos de un jugador, ninguna de estas debería llegar. El juego entero cabe cómodamente en un proceso gratuito,
-o en el navegador de quien visita.
-
----
-
 **Siguiente:** [Construir la aplicación](building.md) — el script que esto despliega.
 
 **También:** [Web estática](../static-web/index.md) · [Configuración del repositorio](../../github/repository-configuration.md)

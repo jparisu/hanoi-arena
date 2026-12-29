@@ -65,10 +65,6 @@ práctico el trabajo en equipo. Las que usa esta guía son:
   directamente desde un repositorio — así es como se publica la página jugable de
   Hanoi Arena. Se cubre en [GitHub Pages](pages.md).
 
-Cada una de estas tiene su propia página más adelante en la sección. Este mismo
-repositorio, `hanoi-arena`, las usa todas, y se referencia a lo largo de la
-guía como ejemplo vivo.
-
 ---
 
 ## Alternativas

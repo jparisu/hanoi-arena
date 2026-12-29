@@ -74,68 +74,12 @@ permissions:
   id-token: write     # para demostrarle a Pages que esta ejecución es quien dice
 ```
 
-Y los dos jobs:
-
-```yaml
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    if: >-
-      github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success'
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Fetch the latest scores
-        run: |
-          branch=$(git ls-remote origin refs/heads/scores)
-          if [ -n "$branch" ]; then
-            git fetch --quiet --depth 1 origin refs/heads/scores
-            mkdir -p results
-            git show FETCH_HEAD:leaderboard.json > results/leaderboard.json
-          else
-            echo "No scores yet: the first Evaluation run will create them."
-          fi
-
-      - name: Assemble web assets
-        run: python scripts/build_web.py
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: web
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-```
+Los dos jobs, construir y desplegar, están completos en
+[GitHub Actions](actions.md#desplegar-la-web-y-la-trampa-que-tiene).
 
 Separar construcción y despliegue no es ceremonia: `needs: build` garantiza que no
 se publique nada de una construcción fallida, y si falla solo la publicación se
 puede repetir ese job sin volver a construir.
-
-El paso **Fetch the latest scores** es propio de este proyecto: los resultados viven
-en la rama `scores` y no en `main`. El motivo está en
-[GitHub Actions](actions.md#por-que-una-rama-aparte). Si tu sitio no publica datos
-generados, no lo necesitas.
-
-**`concurrency: { group: pages, cancel-in-progress: false }`** va en el workflow.
-Cancelar un despliegue a medias puede dejar el sitio a medio aplicar, así que las
-ejecuciones se encolan en vez de interrumpirse.
 
 ---
 
@@ -166,11 +110,9 @@ La historia completa está en
 
 ## Los pull requests no pueden desplegar
 
-Un workflow disparado por un pull request **desde un fork** se ejecuta sin
-secretos y sin permisos de escritura, porque el código que ejecutaría lo controla
-quien abrió el PR. De ahí se sigue que un PR de fork no puede publicar en Pages, y
-no hay que esperar que lo haga. Aquí ni siquiera se intenta: `pages.yml` no tiene
-disparador `pull_request`, así que la web solo muestra lo que está en `main`.
+Un PR de un fork [no tiene permisos para publicar](pull-requests.md#pr-de-rama-o-pr-de-fork).
+Aquí ni siquiera se intenta: `pages.yml` no tiene disparador `pull_request`, así que la
+web solo muestra lo que está en `main`.
 
 Consecuencias prácticas:
 
@@ -194,12 +136,6 @@ que merece la pena aprender:
 3. Sube esa carpeta con `upload-pages-artifact` y publícala con `deploy-pages`.
 4. Pon **Settings → Pages → Source** en **GitHub Actions**.
 5. Añade la URL resultante al panel "About" del repositorio para que se encuentre.
-
-!!! tip "Los archivos generados no van en Git"
-    Este repositorio ignora `web/py.zip` y `web/leaderboard.json`: los dos los
-    ensambla `scripts/build_web.py` durante el despliegue. Versionar la salida de
-    una construcción convierte cada reconstrucción en un diff y cada fusión en un
-    conflicto.
 
 ---
 

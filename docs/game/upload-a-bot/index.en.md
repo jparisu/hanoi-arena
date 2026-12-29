@@ -7,15 +7,6 @@ It takes two pages.
 
 ## The path
 
-```mermaid
-flowchart LR
-    R["📖 Rules"] --> P["🤖 You write<br/>your class"]
-    P --> T["✅ You test it<br/>locally"]
-    T --> PR["🔀 You open<br/>a PR"]
-    PR --> M["🎉 It is merged"]
-    M --> S["🏆 It appears in<br/>the ranking"]
-```
-
 <div class="grid cards" markdown>
 
 - :material-code-braces:{ .lg .middle } **[1 · Player API](player-api.md)**
@@ -42,10 +33,3 @@ flowchart LR
 | the rules clear | [Game rules](../rules.md) |
 | the package installed | [Getting started](../advanced/getting-started.md) |
 | a grip on Git and pull requests | [Guide](../../guide/index.md) |
-
----
-
-## Once it is merged
-
-- [Evaluation](../advanced/evaluation.md) — how your bot is scored.
-- [The scoreboard](../advanced/scoreboard.md) — where the result shows up.

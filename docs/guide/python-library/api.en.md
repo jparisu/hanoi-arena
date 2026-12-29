@@ -6,12 +6,6 @@ Everything else is an implementation detail you are free to change. Designing
 that *face* well is what separates a library people enjoy using from one they
 fight with.
 
-!!! tip "The part that already exists"
-    Everything below is illustrated by real, shipped code. The
-    [Player API](../../game/upload-a-bot/player-api.md) page is the current public
-    contract of `hanoiarena`. Read this page for *why* an API looks the way it does,
-    and that one for *what* the library offers today.
-
 ---
 
 ## What an API is here
@@ -183,17 +177,6 @@ def create(cls, seed: int) -> Player:
     return cls()
 ```
 
-Both choices exist because of what the *caller* needs:
-
-- **Classmethod identity** lets the evaluation, the documentation and the web
-  page label a player **without constructing one**. Building an object just to
-  ask its name is a surprising cost and a surprising failure mode.
-- **A `create(seed)` factory** gives the caller one uniform construction path.
-  The alternative — a `seed` parameter on every `__init__` — puts an evaluation
-  concern in the signature every author has to write, and forces the caller to
-  inspect signatures to find out which classes accept what. The default
-  implementation ignores the seed, so a deterministic bot writes nothing.
-
 ### Discovery: an explicit list beats a folder scan
 
 `hanoiarena` finds players through hand-edited lists. There are two, one for the
@@ -225,37 +208,12 @@ refuses to store a repeated name, and the check of the submitted bots loads both
 in strict mode, so a duplicate turns the pull request red instead of disappearing with
 a warning.
 
-!!! tip "The general rule"
-    When a design choice is not obvious, write down *why* in the module
-    docstring. `hanoiarena/player.py` opens with some thirty lines explaining the
-    decisions above. The next person to touch it — very possibly you —
-    will not have to re-derive them.
-
 ---
 
 ## Documenting the API automatically
 
-An API reference written by hand goes stale quickly: someone renames a parameter
-and the page still shows the old one. The fix is to generate the page **from the
-docstrings**, so there is only ever one copy of the truth.
-
-[mkdocstrings](https://mkdocstrings.github.io/) does that for MkDocs. A directive
-in a page:
-
-```markdown
-::: hanoiarena.game
-```
-
-renders the signature, the type hints, the argument table and the source code of
-every object. That is how the [API reference](../../game/advanced/api.md) of this
-project is built.
-
-Two habits make the generated page worth reading:
-
-- **Write docstrings in a consistent style.** This project uses the Google style
-  shown above (`Args:`, `Returns:`, `Raises:`), declared once in `mkdocs.yml`.
-- **Document the *why*, not the signature.** The signature is already on the
-  page. What the reader cannot see is why the parameter exists.
+A reference written by hand goes stale. The solution is to generate it from the
+docstrings: see [MkDocs](../documentation/mkdocs.md#api-pages-from-docstrings).
 
 ---
 

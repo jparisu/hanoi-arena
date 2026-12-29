@@ -167,21 +167,8 @@ JavaScript.
 Pyodide is roughly 10 MB before your own code. On a first visit that is a real
 wait — a few seconds on a good connection, longer on a phone.
 
-You cannot remove the cost, so surface it:
-
-```js
-onStatus("Loading Pyodide…");
-onStatus("Loading PyYAML…");
-onStatus("Fetching the Python code…");
-onStatus("Mounting the game engine…");
-onStatus("Registering players…");
-onStatus("Ready.");
-```
-
-A progress message is the difference between "it is loading" and "it is
-broken". This repository shows a boot overlay with the current step, and hides
-it only once the engine answers. A blank page for eight seconds reads as a
-failure to everybody who has not seen it before.
+You cannot remove the cost, so show a loading message. A page that stays blank for eight
+seconds looks broken.
 
 The second visit is fast: the browser caches the CDN files.
 

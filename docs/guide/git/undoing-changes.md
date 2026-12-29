@@ -36,10 +36,6 @@ preparación, pero conserva tus ediciones) con la opción `--staged`:
 $ git restore --staged README.md   # quita de preparación, conserva los cambios
 ```
 
-- `git restore <archivo>` → descarta ediciones sin confirmar de ese archivo.
-- `git restore --staged <archivo>` → quita de preparación, pero conserva las
-  ediciones.
-
 ---
 
 ## `git reset` — mover el puntero de la rama
@@ -123,11 +119,6 @@ un momento.
 | Quiero rehacer mi último commit (mensaje, o añadir un archivo) | `git reset --soft HEAD~1` |
 | Necesito un árbol limpio *ahora mismo* pero quiero recuperar mi trabajo luego | `git stash` → `git stash pop` |
 | Quiero deshacer un commit que ya **subí** | `git revert <commit>` |
-
-!!! tip "La regla general de la seguridad primero"
-    Si el cambio está **confirmado**, casi siempre puedes recuperarlo, así que
-    deshacer es seguro. Si está **sin confirmar**, Git no tiene copia — así que
-    haz `stash` antes de hacer nada destructivo.
 
 ---
 
