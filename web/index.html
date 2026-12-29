@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hanoi Arena</title>
+    <meta
+      name="description"
+      content="Play the Towers of Hanoi with 3 or 4 pegs, or watch a bot solve it."
+    />
+    <script>
+      // After an update, a browser may keep old copies of some files, and an old
+      // script does not work with a new screen. A new address in every visit
+      // makes it download them all again.
+      const load = (tag, properties) =>
+        document.head.appendChild(Object.assign(document.createElement(tag), properties));
+      const fresh = (file) => `${file}?v=${Date.now()}`;
+
+      load("link", { rel: "stylesheet", href: fresh("style.css"), blocking: "render" });
+      // In this order: core defines the helpers the screens use, and main boots last.
+      for (const file of [
+        "pyodide-bootstrap.js", "js/core.js", "js/play.js", "js/scoreboard.js", "js/main.js",
+      ]) load("script", { src: fresh(file), async: false });
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🗼</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" data-nav="menu">
+        <span class="logo">🗼</span> Hanoi&nbsp;<span class="accent">Arena</span>
+      </div>
+      <nav class="nav">
+        <button data-nav="menu" class="link">Menu</button>
+        <button data-nav="game" class="link">Play</button>
+        <button data-nav="scoreboard" class="link">Scoreboard</button>
+        <button data-nav="about" class="link">About</button>
+        <button id="theme-toggle" class="link" title="Toggle light/dark" aria-label="Toggle light or dark theme">🌗</button>
+      </nav>
+    </header>
+
+    <!-- Boot / loading overlay -->
+    <div id="boot" class="boot">
+      <div class="boot-card">
+        <div class="spinner"></div>
+        <h2>Hanoi Arena</h2>
+        <p id="boot-status">Loading…</p>
+      </div>
+    </div>
+
+    <!-- Loud, persistent error surface. A blank page with a dead button is the
+         least debuggable failure there is, so anything that escapes lands here. -->
+    <div id="fatal" class="fatal hidden" role="alert"></div>
+
+    <!-- Screens are separate files under screens/ and injected here at boot.
+         One page, one Pyodide instance: separate HTML pages would each re-boot
+         the Python engine, several seconds every time you switch tab. -->
+    <main id="screens"></main>
+
+    <footer class="footer">
+      <a href="https://github.com/jparisu/hanoi-arena" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://hanoi-arena.readthedocs.io" target="_blank" rel="noopener">Docs</a>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>

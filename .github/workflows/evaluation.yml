@@ -1,0 +1,101 @@
+name: Evaluation
+
+# Every bot plays every level, and the results are committed to the branch
+# `scores`, which holds nothing else. `main` never contains results.
+#
+# When this workflow ends, pages.yml deploys the site with the new results.
+on:
+  push:
+    branches: [main] # every merged pull request
+  schedule:
+    - cron: "0 6 * * 1" # every Monday, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "First seed of the random starts (empty: a new one for each run)"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+# One at a time, so two runs never write the scores at once.
+concurrency:
+  group: evaluation
+  cancel-in-progress: false
+
+jobs:
+  # Runs the code of the submitted bots, so it cannot write to the repository.
+  evaluate:
+    runs-on: ubuntu-latest
+    # Worst case for ONE bot: it spends its 30 s in each of the 56 games
+    # (3 easy, 3 medium, 50 hard), which is 28 minutes. This is room for 12 bots
+    # like that. A normal bot needs a few seconds. GitHub stops any job after 6
+    # hours, so this number cannot grow.
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Evaluate every bot
+        # The games of a level use consecutive seeds. Runs are 100 seeds apart, so
+        # each one has new random starts. The seeds are in the results.
+        env:
+          SEED: ${{ inputs.seed }}
+        run: |
+          hanoi-evaluate --seed "${SEED:-$((GITHUB_RUN_NUMBER * 100))}" \
+            --out results/leaderboard.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaderboard
+          path: results/leaderboard.json
+          if-no-files-found: error
+
+  # Can write to the repository, so it never checks out or runs its code.
+  publish:
+    needs: evaluate
+    # A manual run on another branch evaluates that branch, but publishes nothing.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: leaderboard
+
+      - name: Commit the results to the branch scores
+        # A push made with this token starts no workflow, so there is no loop.
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          git init --quiet --initial-branch scores scores
+          cd scores
+          git remote add origin "$REMOTE"
+          # The first time there is no such branch: the commit below starts it.
+          branch=$(git ls-remote origin refs/heads/scores)
+          if [ -n "$branch" ]; then
+            git fetch --quiet --depth 1 origin refs/heads/scores
+            git reset --soft FETCH_HEAD
+          fi
+          # Only what is added here is in the commit, so the branch holds two files.
+          mv ../leaderboard.json .
+          echo "# Scores of Hanoi Arena" > README.md
+          echo "Written by the Evaluation workflow of the main branch. Do not edit." >> README.md
+          git add leaderboard.json README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --allow-empty -m "chore(scores): evaluate $GITHUB_SHA"
+          git push --quiet origin HEAD:refs/heads/scores

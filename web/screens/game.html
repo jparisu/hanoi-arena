@@ -1,0 +1,97 @@
+<section id="screen-game" class="screen hidden">
+  <div class="game-layout">
+    <aside class="panel controls">
+      <h3>Setup</h3>
+      <label for="cfg-level">Level</label>
+      <select id="cfg-level"></select>
+
+      <div id="cfg-custom" class="custom hidden">
+        <label for="cfg-pegs">Pegs</label>
+        <select id="cfg-pegs"></select>
+        <label for="cfg-discs">Discs</label>
+        <select id="cfg-discs"></select>
+        <label for="cfg-start">Start</label>
+        <select id="cfg-start"></select>
+        <div id="cfg-position" class="position hidden"></div>
+      </div>
+
+      <div id="cfg-seed-row">
+        <label for="cfg-seed">Seed</label>
+        <div class="seed">
+          <input id="cfg-seed" type="number" min="0" step="1" />
+          <button id="btn-seed" class="btn small" aria-label="New random seed" title="New random seed">🎲</button>
+        </div>
+      </div>
+
+      <label for="cfg-player">Player</label>
+      <select id="cfg-player"></select>
+
+      <div id="cfg-human">
+        <label for="cfg-time">Seconds for each move</label>
+        <input id="cfg-time" type="number" min="1" step="1" value="60" />
+        <label class="switch"><input type="checkbox" id="cfg-no-limit" /> No time limit</label>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-new" class="btn primary" disabled>New game</button>
+      </div>
+    </aside>
+
+    <div class="panel board-wrap">
+      <div class="stats">
+        <div><span class="stat-label">Cost</span><strong id="stat-cost">0</strong></div>
+        <div><span class="stat-label">Moves</span><strong id="stat-moves">0</strong></div>
+        <div>
+          <span class="stat-label" id="stat-clock-label">Time left</span><strong id="stat-clock">—</strong>
+        </div>
+      </div>
+      <div id="status" class="status" aria-live="polite">Loading…</div>
+
+      <div class="board-area">
+        <div id="board" class="board"></div>
+        <button id="btn-start" class="btn primary start hidden">▶ Start</button>
+      </div>
+
+      <div id="human-controls" class="btn-row">
+        <button id="btn-undo" class="btn">↩ Undo</button>
+        <button id="btn-hint" class="btn">💡 Hint</button>
+      </div>
+      <div id="bot-controls" class="hidden">
+        <div class="speed">
+          <label for="cfg-speed">Speed</label>
+          <input id="cfg-speed" type="range" min="0" max="6" step="1" value="2" />
+          <span id="speed-label" class="tl-label"></span>
+        </div>
+        <div class="btn-row">
+          <button id="btn-pause" class="btn">⏸ Pause</button>
+          <button id="btn-step" class="btn">⏭ Step</button>
+        </div>
+      </div>
+
+      <div id="result" class="result hidden" aria-live="polite"></div>
+
+      <div class="timeline">
+        <button id="tl-first" class="btn small" aria-label="First position">⏮</button>
+        <button id="tl-prev" class="btn small" aria-label="Previous move">◀</button>
+        <input id="tl-slider" type="range" min="0" max="0" value="0" aria-label="Position in the game" />
+        <button id="tl-next" class="btn small" aria-label="Next move">▶</button>
+        <button id="tl-last" class="btn small" aria-label="Last position">⏭</button>
+        <span id="tl-label" class="tl-label">move 0 / 0</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-share-puzzle" class="btn" disabled>
+          🔗 Share puzzle
+        </button>
+        <button id="btn-share-replay" class="btn" disabled>
+          🔗 Share replay
+        </button>
+      </div>
+    </div>
+
+    <aside class="panel log">
+      <h3>Move log</h3>
+      <div id="log" class="log-body"></div>
+    </aside>
+  </div>
+</section>

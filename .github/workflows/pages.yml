@@ -1,0 +1,81 @@
+name: Pages
+
+# Assembles the static web app (the shared Python goes into py.zip, next to the
+# latest scores) and deploys it to GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "src/**"
+      - "players/**"
+      - "scripts/build_web.py"
+      - ".github/workflows/pages.yml"
+
+  # New scores. The Evaluation workflow commits them to the branch `scores` with
+  # the default GITHUB_TOKEN, and GitHub starts no `push` workflow for a commit
+  # made with that token. So this one waits for the workflow, not for the commit.
+  workflow_run:
+    workflows: ["Evaluation"]
+    types: [completed]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  # false, per GitHub's own Pages guidance: cancelling mid-publish can leave the
+  # deployment in a half-applied state. Queue instead.
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A failed Evaluation has no new scores. The other triggers (push, manual)
+    # carry no conclusion, so they always pass.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the latest scores
+        run: |
+          branch=$(git ls-remote origin refs/heads/scores)
+          if [ -n "$branch" ]; then
+            git fetch --quiet --depth 1 origin refs/heads/scores
+            mkdir -p results
+            git show FETCH_HEAD:leaderboard.json > results/leaderboard.json
+          else
+            echo "No scores yet: the first Evaluation run will create them."
+          fi
+
+      - name: Assemble web assets
+        run: python scripts/build_web.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

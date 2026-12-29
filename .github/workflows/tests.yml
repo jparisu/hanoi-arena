@@ -1,0 +1,61 @@
+name: Tests
+
+# Runs on every push to main and every pull request. Its jobs are required checks
+# (see MAINTAINING.md), so a pull request that fails cannot be merged.
+on:
+  push:
+    branches: [main]
+  # Not path-filtered: a required check that does not run blocks the merge.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        # The floor of the declared support range (pyproject: requires-python
+        # >=3.10, ruff target-version = py310), the current stable, and the
+        # newest. 3.10 matters most: it is what the metadata promises.
+        python-version: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Type check (mypy)
+        run: mypy
+
+      - name: Run tests
+        # Skips the submitted players, which the Custom players workflow checks
+        # instead, so one broken bot fails its own check and not every unrelated
+        # pull request. A plain `pytest` locally still runs everything.
+        run: pytest -q --ignore=tests/test_custom_players.py
+
+      - name: Smoke-run the evaluation
+        # The real command, on the built-in players only: the empty manifest
+        # leaves out the submitted ones, which the Custom players workflow runs.
+        run: |
+          echo "players: []" > "$RUNNER_TEMP/no-custom.yaml"
+          hanoi-evaluate --games 1 \
+            --custom-manifest "$RUNNER_TEMP/no-custom.yaml" \
+            --out "$RUNNER_TEMP/leaderboard-smoke.json"
