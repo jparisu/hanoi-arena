@@ -11,21 +11,6 @@ through [Pyodide](pyodide.md).
 
 ---
 
-## What a static host serves
-
-```mermaid
-flowchart LR
-    R["📁 Your web/ folder"] --> H["📄 Static host"]
-    H --> B["🌐 The visitor's<br/>browser"]
-    B --> J["⚡ JavaScript"]
-    B --> P["🐍 Python via Pyodide"]
-```
-
-The server only hands out files. Everything that *does* something runs on the
-other side, in the browser.
-
----
-
 ## The pages
 
 <div class="grid cards" markdown>
@@ -45,14 +30,6 @@ other side, in the browser.
     written twice.
 
 </div>
-
----
-
-## Publishing it
-
-A static site needs a static host, and the one attached to your repository is
-free: **[GitHub Pages](../../github/pages.md)**. That page covers the
-`gh-pages` branch, the deploy workflow and the published URL.
 
 ---
 

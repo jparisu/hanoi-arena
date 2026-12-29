@@ -116,22 +116,8 @@ own URL.
 - Any other branch or tag can be **activated** in **Versions**, and marked
   hidden if you want it built but not offered in the switcher.
 
-URLs carry the version and the language:
-
-```text
-https://hanoi-arena.readthedocs.io/en/latest/game/upload-a-bot/player-api/
-                                   ^^  ^^^^^^
-                                   |   version
-                                   language
-```
-
-The language segment is there because Read the Docs understands multilingual
-projects — but it means something different from our own language directory.
-Read the Docs serves a *project*, and it has one language setting for the whole
-project. Everything it builds lives under that one slug. Inside it,
-`mkdocs-static-i18n` lays out its own languages.
-
-So there are **two** language segments, and they are set in different places:
+URLs carry the language of the project and the version. If you also publish in two
+languages with MkDocs, the second one adds another segment:
 
 ```text
 https://hanoi-arena.readthedocs.io/en/latest/game/rules/        <- Spanish page
@@ -141,9 +127,6 @@ https://hanoi-arena.readthedocs.io/en/latest/en/game/rules/     <- English page
                                    Read the Docs project language (dashboard)
 ```
 
-Our default language is Spanish, so the Spanish build sits at the plugin's root
-and inherits the project slug unchanged. English adds its own `/en/` inside it.
-
 !!! tip "Choose the project language on Read the Docs when you import it"
     The outer slug is **not** in this repository — it is a field in the Read the
     Docs dashboard, under **Admin → Settings → Language**. In this project it is
@@ -151,11 +134,6 @@ and inherits the project slug unchanged. English adds its own `/en/` inside it.
     but it works. If your documentation is only in Spanish, set it to Spanish and the
     URLs will start with `/es/`. Do it before sharing links, because changing it later
     changes every URL.
-
-This is the trade-off of building both languages together. You get one build, one
-deploy, and an in-page language switcher; you do not get a separate Read the Docs
-*translation project* per language. For a site this size the switcher is worth
-more than the tidier URL.
 
 ??? warning "If you publish in two languages: set `site_url` from the environment"
     Material builds the language switcher's links from the **path** of

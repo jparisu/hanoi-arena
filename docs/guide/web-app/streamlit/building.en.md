@@ -13,11 +13,8 @@ That opens a browser at `localhost:8501`. Save the file and the page reloads
 itself — the edit-and-see loop is immediate, which is most of why Streamlit is
 worth using.
 
-!!! note "This repository does not ship a Streamlit app"
-    Hanoi Arena's page is a [static site](../static-web/index.md). The code below
-    is written against this project's public API so it stays concrete, but it
-    is an illustration of the technique, not a file you will find in the
-    repository.
+!!! note "This repository does not use Streamlit"
+    Its page is a [static site](../static-web/index.md). The code below is only an example.
 
 ---
 
@@ -219,21 +216,10 @@ visitors makes their games interfere. Build a fresh one per game with
 
 ## The app is a shell
 
-This is the part that matters for the project, not just for Streamlit.
-
-```mermaid
-flowchart LR
-    A["app.py<br/>widgets, layout, clicks"] -->|calls| B["your package<br/>rules, players"]
-    B -->|new state| A
-```
-
 `app.py` may contain: widget calls, layout, and the translation from a click to
 a move. It may **not** contain: the rules, the scoring formula, or a bot. Those live
 in the package, which is also what the tests, the evaluation and everyone else's
 bots import.
-
-The test is simple — if you deleted `app.py`, could you still play a full game
-from a Python prompt? If not, logic has leaked into the interface.
 
 ---
 
@@ -251,19 +237,8 @@ your-project/
 `app.py` at the root is a convention, and
 [Streamlit Community Cloud](cloud.md) will look for it there.
 
-`requirements.txt` is not the same list as your `pyproject.toml` dependencies.
-It is what the host installs to run the app, so it needs Streamlit *and* your
-own package:
-
-```text
-streamlit>=1.36
-git+https://github.com/<you>/<your-project>@main
-```
-
-Installing your own package from Git — rather than copying the source next to
-`app.py` — is what keeps the "one source of truth" promise true in deployment
-as well as on your laptop. See
-[Installation and usage](../../python-library/installation-and-usage.md).
+`requirements.txt` is what the service installs, and it is separate from
+`pyproject.toml`. See [Dependencies](cloud.md#dependencies).
 
 ---
 

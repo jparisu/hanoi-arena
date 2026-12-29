@@ -123,10 +123,6 @@ Con 4 postes, cada disco más multiplica el tamaño por cuatro.
     - Un ordenador puede recorrer 16.384 posiciones, pero un bot tiene **1 segundo
       por movimiento**. La dificultad es buscar **bien**, no solo buscar.
 
-    Por eso Hanói es el proyecto de ejemplo y aparece tachado en la lista de
-    juegos de la práctica: tu juego debe ser más difícil de resolver por búsqueda
-    exhaustiva.
-
 ---
 
 ## Qué ideas de búsqueda se pueden aplicar

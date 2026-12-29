@@ -9,19 +9,6 @@ somewhere to answer every interaction. That is what
 
 ---
 
-## How it works, in one line
-
-```mermaid
-flowchart LR
-    C["🖱️ A click"] --> S["🔁 Streamlit reruns<br/>your whole script"]
-    S --> W["🧩 Redraws the widgets"]
-```
-
-That rerun is the one strange thing about Streamlit, and it is the first thing
-[Building the app](building.md) explains.
-
----
-
 ## The pages
 
 <div class="grid cards" markdown>

@@ -36,9 +36,6 @@ your edits) with the `--staged` flag:
 $ git restore --staged README.md   # unstage, keep the changes
 ```
 
-- `git restore <file>` → discard uncommitted edits to that file.
-- `git restore --staged <file>` → unstage, but keep the edits.
-
 ---
 
 ## `git reset` — move the branch pointer
@@ -121,11 +118,6 @@ right first reflex whenever you just need to park your work for a moment.
 | I want to redo my last commit (message, or add a file) | `git reset --soft HEAD~1` |
 | I need a clean tree *right now* but want my work back later | `git stash` → `git stash pop` |
 | I want to undo a commit I already **pushed** | `git revert <commit>` |
-
-!!! tip "The safety-first rule of thumb"
-    If the change is **committed**, you can almost always get it back, so undoing
-    is safe. If it is **uncommitted**, Git has no copy — so `stash` before you do
-    anything destructive.
 
 ---
 

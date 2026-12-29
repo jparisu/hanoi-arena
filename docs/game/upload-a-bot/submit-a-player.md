@@ -24,15 +24,9 @@ flowchart LR
 - Tienes que saber **explicar y defender** su estrategia. Si te has ayudado de una
   IA, sigue las normas de tu asignatura.
 
-Puedes usar la biblioteca estándar de Python, `hanoiarena.game`,
-`hanoiarena.levels` y `hanoiarena.player`. Un bot que importe algo de esta lista se
-rechaza automáticamente:
-
-| Prohibido importar | Por qué |
-|---|---|
-| `hanoiarena.solver` | ya sabe la solución exacta: el ejercicio es encontrarla tú |
-| `hanoiarena.evaluation` | es la maquinaria que juzga a los bots |
-| `players` | son los bots de otras personas |
+Puedes usar la biblioteca estándar de Python, `hanoiarena.game`, `hanoiarena.levels` y
+`hanoiarena.player`. Lo demás
+[no se puede importar](player-api.md#funciones-que-puedes-usar).
 
 ### El nombre tiene que ser único
 

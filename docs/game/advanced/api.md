@@ -1,12 +1,6 @@
 # Referencia de la API
 
-Los nombres públicos del paquete `hanoiarena`, **generados desde el código fuente**
-por [mkdocstrings](https://mkdocstrings.github.io/) cada vez que se construye este
-sitio. Si cambia un docstring, cambia esta página.
-
-!!! info "Estos bloques están en inglés"
-    Salen directamente de los docstrings del paquete, que están escritos en
-    inglés. El texto que los rodea sí está traducido.
+Los nombres públicos del paquete `hanoiarena`.
 
 | Módulo | ¿Puede usarlo un bot enviado? |
 |---|---|
@@ -77,9 +71,6 @@ Cómo se descubren los bots y cómo se buscan por nombre.
 
 Jugar una partida con límites, puntuarla y evaluar a todos los bots.
 
-!!! warning "No es para bots"
-    Úsalo para probar tu bot desde otro archivo. Un bot enviado no puede importarlo.
-
 ::: hanoiarena.evaluation
 
 ---
@@ -88,9 +79,5 @@ Jugar una partida con límites, puntuarla y evaluar a todos los bots.
 
 La solución exacta. La evaluación la usa para puntuar, y la página web, para dar
 pistas.
-
-!!! danger "No es para bots"
-    Un bot enviado no puede importar este módulo: encontrar buenos movimientos es el
-    ejercicio. Una comprobación automática lo rechaza.
 
 ::: hanoiarena.solver

@@ -97,24 +97,16 @@ print(result.result, result.cost, result.optimal, round(result.score, 1))
 pytest
 ```
 
-They check the rules, the levels and the solver; that the reference bots play well; and
-that the evaluation survives bots that hang, crash or cheat.
-
 ---
 
 ## Evaluate the bots locally
 
 ```bash
-# Every bot, every level
 hanoi-evaluate
-
-# Only your bot, on one level
-hanoi-evaluate --player my-bot --level hard
 ```
 
-The results are written to `results/leaderboard.json`, a folder that git ignores: you
-cannot commit them by mistake. [Evaluation](evaluation.md) explains the limits, the
-score and every option.
+The results are written to `results/leaderboard.json`. The options are in
+[Evaluation](evaluation.md#run-it).
 
 ---
 

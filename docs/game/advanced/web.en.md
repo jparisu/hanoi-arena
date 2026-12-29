@@ -19,8 +19,7 @@ The page is in English. It has a menu and three screens: **Play** to play,
    the discs and the start yourself: the tower, a random one or any position you like.
    If the start is random, the **seed** decides which one.
 2. Choose who plays: you or any bot.
-3. Press **Start**. The discs are hidden until then, because the clock covers the first
-   move too.
+3. Press **Start**.
 4. Press the peg to take a disc from, and then the peg to put it on. The keys `1` to `4`
    also work, and `Esc` to cancel.
 
@@ -67,26 +66,12 @@ clock.
 
 ## How it loads
 
-```mermaid
-flowchart LR
-    Z["🔨 build_web.py<br/>→ py.zip"] --> P["🐍 Pyodide<br/>boots"]
-    P --> U["📦 unpacks<br/>and imports"]
-    U --> G["🔌 webglue.init()<br/>loads the bots"]
-    G --> J["🖱️ window.HANOI<br/>called by the JavaScript"]
-```
-
 1. `scripts/build_web.py` bundles the library, the `players/` folder and the bridge
    `webglue.py` into `web/py.zip`.
 2. In the browser, `pyodide-bootstrap.js` boots Pyodide, downloads `py.zip`, unpacks it
    and imports `webglue`.
 3. `webglue.init()` reads the manifests and loads the bots.
 4. The page calls `window.HANOI` for every move, hint and score.
-
-Only **JSON texts** travel between Python and JavaScript. A state is the result of
-[`State.to_dict()`][hanoiarena.game.State.to_dict] and a move is a list `[from, to]`.
-
-Shared links carry only the recipe of the game and the moves. Python checks them and
-plays them again one by one: nobody can make up a score by changing the link.
 
 ---
 

@@ -62,9 +62,3 @@ fuera— puede escribir `import tupaquete` y tenerlo todo.
     Respuestas rápidas a las dudas habituales.
 
 </div>
-
-!!! tip "Mira el resultado"
-    Cada técnica de estas páginas se aplica en este repositorio. La sección
-    [El juego](../../game/index.md) es el resultado: el manual de referencia de
-    `hanoiarena`, con bloques de API generados a partir de los mismos docstrings
-    que esta sección te enseña a escribir.

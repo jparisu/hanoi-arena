@@ -82,7 +82,7 @@ registry = load_players("hanoi-arena/players/builtin/players.yaml")
 print(registry.names())                  # ['random', 'greedy', 'recursive']
 
 result = play_game(type(registry.get("greedy")), create_state(LEVELS[0]))
-print(result.result, result.cost, result.optimal)   # solved 23 15
+print(result.result, result.cost, result.optimal)   # solved 37 26
 ```
 
 Sin argumentos, `load_players()` busca los jugadores al lado del código fuente. Eso
@@ -118,10 +118,6 @@ Dos opciones hacen de esto una instalación de *desarrollo*:
 - **`.[dev]`** instala el paquete *más* su extra `dev` (`pytest`, `ruff`, `mypy`), para que
   puedas ejecutar la suite enseguida (véase [Pruebas](testing.md)). Usa `.[docs]`
   para trabajar en la documentación en su lugar.
-
-Esto es exactamente lo que hace el [workflow `tests.yml`](../github/actions.md#ejecutar-las-pruebas)
-en CI, así que una ejecución verde en local significa una ejecución verde en
-GitHub.
 
 La instalación también deja el script de consola del proyecto en tu `PATH`,
 gracias a `[project.scripts]` en `pyproject.toml`:

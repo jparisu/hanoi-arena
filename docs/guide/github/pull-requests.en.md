@@ -93,48 +93,8 @@ need answered, and reviewers get a checklist instead of a blank page.
 ### The default template
 
 Put it at **`.github/pull_request_template.md`**. Every PR opened against the
-repository starts with its contents, so it should be the one for the most
-common case: here, a new-player submission. This repository's, in full:
-
-```markdown
-<!--
-Default PR template: a NEW PLAYER submission — which is what nearly every pull
-request here is. Not adding a player? Append ?template=other.md to the PR URL,
-or just replace this with a description of your change.
--->
-
-## New player: <!-- your bot's name -->
-
-**Author:** <!-- your GitHub handle -->
-**Strategy in one sentence:** <!-- what does your bot do? -->
-
-### Submission checklist
-
-- [ ] Added a single file `players/custom/<my_bot>.py`.
-- [ ] Added **exactly one** entry to `players/custom/players.yaml` (`file` and `class`).
-- [ ] The class subclasses `hanoiarena.player.Player`.
-- [ ] `get_name`, `get_authors`, `get_description` and `get_icon` are implemented.
-- [ ] The name is **unique**: no other player uses it, submitted or built-in.
-- [ ] The icon is a **single** emoji.
-- [ ] `choose_move(self, state) -> (from_peg, to_peg)` returns a **legal** move on every level.
-- [ ] The strategy is my own: it does not import the solver or another player.
-- [ ] No external dependencies beyond the standard library and `hanoiarena`.
-- [ ] No network / filesystem / subprocess / `eval` / `exec`.
-- [ ] `pytest tests/test_custom_players.py` is green, and I have seen its score with
-      `hanoi-evaluate --player <name>`.
-
-### Maintainer review (acceptance criteria)
-
-- [ ] **Design** — one file in `players/custom/` + one manifest entry, minimal.
-- [ ] **Correctness** — CI green, **Custom players** included.
-- [ ] **No malware** — code read in full; nothing suspicious.
-
-<!--
-A player that fails or runs out of time will not be merged — robustness is the
-submitter's responsibility. See CONTRIBUTING.md and
-https://hanoi-arena.readthedocs.io/en/latest/en/game/upload-a-bot/submit-a-player/
--->
-```
+repository starts with its contents, so it should be the one for the most common case.
+Here it is [a new-player submission](https://github.com/jparisu/hanoi-arena/blob/main/.github/pull_request_template.md).
 
 Two details worth copying:
 
@@ -154,33 +114,9 @@ https://github.com/jparisu/hanoi-arena/compare/main...you:fix-typo?template=othe
 ```
 
 Because that is easy to miss, the majority case belongs in the default template
-and the rest in the directory. This repository ships
-`.github/PULL_REQUEST_TEMPLATE/other.md` for PRs that do not add a player:
-
-```markdown
-<!--
-Template for a pull request that is NOT a new player (engine, docs, web, CI).
-Select it by appending ?template=other.md to the PR URL.
--->
-
-## What does this PR do?
-
-<!-- A short description of the change. -->
-
-## Type
-
-- [ ] Bug fix
-- [ ] Library / engine change
-- [ ] Docs
-- [ ] Web app
-- [ ] CI / tooling
-
-## Checklist
-
-- [ ] `pytest` passes locally.
-- [ ] `ruff check .` and `mypy` are clean.
-- [ ] Docs updated if behavior changed.
-```
+and the rest in the directory. This repository has
+[`other.md`](https://github.com/jparisu/hanoi-arena/blob/main/.github/PULL_REQUEST_TEMPLATE/other.md)
+for PRs that do not add a player.
 
 ### Writing a checklist that is worth having
 
@@ -196,11 +132,6 @@ Select it by appending ?template=other.md to the PR URL.
   being read, which is worse than no list.
 - **Say what makes a PR *rejected*, not just what makes it complete.** The
   new-player template's last section is the acceptance gate, written down.
-
-!!! info "Issue templates work the same way"
-    `.github/ISSUE_TEMPLATE/*.md` pre-fills new issues, and unlike PR templates
-    GitHub *does* show a chooser when there is more than one. This repository has
-    three: a bug report, a new-player idea and a conduct report.
 
 ---
 

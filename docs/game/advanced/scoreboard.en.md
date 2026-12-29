@@ -1,32 +1,7 @@
 # The scoreboard
 
-The scoreboard is not a program. It is **a JSON file**, `leaderboard.json`, written by
-the evaluation and read by the web page. Nothing else connects them: there is no
-database and no server.
-
----
-
-## The path the data follows
-
-```mermaid
-flowchart LR
-    A["🏆 hanoi-evaluate"] --> B["🌿 branch scores<br/>leaderboard.json"]
-    B --> C["🔨 build_web.py"]
-    C --> D["📄 GitHub Pages"]
-    D --> E["🌐 scoreboard.js"]
-```
-
-| Step | What happens |
-|---|---|
-| 1 · **Produced** | the Evaluation workflow runs `hanoi-evaluate` and saves the file in the branch [`scores`](https://github.com/jparisu/hanoi-arena/tree/scores) |
-| 2 · **Copied** | the Pages workflow downloads the file from that branch, and `scripts/build_web.py` puts it next to the page. If it does not exist yet, it says so and goes on |
-| 3 · **Published** | GitHub Pages serves the page and the file |
-| 4 · **Drawn** | `scoreboard.js` downloads it and shows it |
-
-!!! info "Why a file and not a database"
-    A static page cannot query a database. With a file there is nothing to keep running,
-    every published run stays in the history of the `scores` branch, and anybody can
-    repeat one on their computer and compare.
+The scoreboard is **a JSON file**, `leaderboard.json`,
+[written by the evaluation](evaluation.md#how-it-is-published) and read by the web page.
 
 ---
 
@@ -137,18 +112,6 @@ of the games of that level. `move_ms` is the time per move.
   not solved counts as the limit: 30 s;
 - the **card** of each bot: mean, deviation, maximum and minimum on each level, and all its
   games. In `hard`, the seed of a game is a link to play it.
-
----
-
-## Produce one yourself
-
-```bash
-hanoi-evaluate                           # writes results/leaderboard.json
-python scripts/build_web.py              # copies it next to the page
-python -m http.server -d web 8000        # open http://localhost:8000
-```
-
-`results/` is ignored by git: your tests do not reach the repository.
 
 ---
 

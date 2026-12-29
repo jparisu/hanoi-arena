@@ -1,32 +1,7 @@
 # El marcador
 
-El marcador no es un programa. Es **un archivo JSON**, `leaderboard.json`, que escribe
-la evaluación y lee la página web. Nada más los conecta: no hay base de datos ni
-servidor.
-
----
-
-## El camino que recorren los datos
-
-```mermaid
-flowchart LR
-    A["🏆 hanoi-evaluate"] --> B["🌿 rama scores<br/>leaderboard.json"]
-    B --> C["🔨 build_web.py"]
-    C --> D["📄 GitHub Pages"]
-    D --> E["🌐 scoreboard.js"]
-```
-
-| Paso | Qué pasa |
-|---|---|
-| 1 · **Se produce** | el workflow Evaluation ejecuta `hanoi-evaluate` y guarda el archivo en la rama [`scores`](https://github.com/jparisu/hanoi-arena/tree/scores) |
-| 2 · **Se copia** | el workflow Pages descarga el archivo de esa rama, y `scripts/build_web.py` lo pone junto a la página. Si todavía no existe, avisa y sigue |
-| 3 · **Se publica** | GitHub Pages sirve la página y el archivo |
-| 4 · **Se dibuja** | `scoreboard.js` lo descarga y lo muestra |
-
-!!! info "Por qué un archivo y no una base de datos"
-    Una página estática no puede consultar una base de datos. Con un archivo no hay
-    nada que mantener encendido, cada ejecución publicada queda en el historial de la
-    rama `scores`, y cualquiera puede repetir una en su ordenador y comparar.
+El marcador es **un archivo JSON**, `leaderboard.json`, que
+[escribe la evaluación](evaluation.md#como-se-publica) y lee la página web.
 
 ---
 
@@ -137,18 +112,6 @@ partidas de ese nivel. `move_ms` es el tiempo por movimiento.
   total, una partida sin resolver cuenta como el límite: 30 s;
 - la **ficha** de cada bot: media, desviación, máximo y mínimo de cada nivel, y todas sus
   partidas. En `hard`, la semilla de una partida es un enlace para jugarla.
-
----
-
-## Producir uno tú
-
-```bash
-hanoi-evaluate                           # escribe results/leaderboard.json
-python scripts/build_web.py              # lo copia junto a la página
-python -m http.server -d web 8000        # abre http://localhost:8000
-```
-
-`results/` está ignorada por git: tus pruebas no llegan al repositorio.
 
 ---
 

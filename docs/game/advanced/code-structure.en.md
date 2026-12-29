@@ -42,7 +42,7 @@ The results are **not** in `main`: they live in the branch
 | 🐿️ `greedy` | looks one move ahead and avoids repeated positions | a naive heuristic: it works in small games |
 | 🪆 `recursive` | the textbook recursion, as if there were only 3 pegs | perfect with 3 pegs, wasteful with 4 |
 
-There is deliberately **no perfect bot**. Playing well with 4 pegs is the
+None of them is perfect, on purpose. Playing well with 4 pegs is the
 [open challenge](../rules.md#how-large-is-the-game).
 
 ---

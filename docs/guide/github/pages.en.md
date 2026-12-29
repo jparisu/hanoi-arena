@@ -71,68 +71,12 @@ permissions:
   id-token: write     # to prove to Pages that this run is who it says it is
 ```
 
-And the two jobs:
-
-```yaml
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    if: >-
-      github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success'
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Fetch the latest scores
-        run: |
-          branch=$(git ls-remote origin refs/heads/scores)
-          if [ -n "$branch" ]; then
-            git fetch --quiet --depth 1 origin refs/heads/scores
-            mkdir -p results
-            git show FETCH_HEAD:leaderboard.json > results/leaderboard.json
-          else
-            echo "No scores yet: the first Evaluation run will create them."
-          fi
-
-      - name: Assemble web assets
-        run: python scripts/build_web.py
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: web
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-```
+The two jobs, build and deploy, are shown in full in
+[GitHub Actions](actions.md#deploying-the-web-app-and-the-trap-in-it).
 
 Splitting build from deploy is not ceremony: `needs: build` guarantees nothing is
 published from a build that failed, and if only the publishing fails you can re-run
 that job without building again.
-
-The **Fetch the latest scores** step is specific to this project: the results live on
-the `scores` branch and not on `main`. The reason is in
-[GitHub Actions](actions.md#why-a-separate-branch). If your site does not publish
-generated data, you do not need it.
-
-**`concurrency: { group: pages, cancel-in-progress: false }`** belongs on the
-workflow. Cancelling a deploy halfway can leave the site in a half-applied state,
-so runs queue rather than interrupt each other.
 
 ---
 
@@ -162,11 +106,9 @@ The full story is in [GitHub Actions](actions.md#deploying-the-web-app-and-the-t
 
 ## Pull requests cannot deploy
 
-A workflow triggered by a pull request **from a fork** runs without secrets and
-without write permissions, because the code it would run is controlled by whoever
-opened the PR. It follows that a fork PR cannot publish to Pages, and should not
-be expected to. Here it is not even attempted: `pages.yml` has no `pull_request`
-trigger, so the site only shows what is on `main`.
+A PR from a fork [has no permission to publish](pull-requests.md#branch-pr-or-fork-pr).
+Here it is not even attempted: `pages.yml` has no `pull_request` trigger, so the site
+only shows what is on `main`.
 
 Practical consequences:
 
@@ -189,11 +131,6 @@ done. The version worth learning:
    `deploy-pages`.
 4. Set **Settings → Pages → Source** to **GitHub Actions**.
 5. Add the resulting URL to the repository's "About" panel so people can find it.
-
-!!! tip "Generated files do not belong in Git"
-    This repository ignores `web/py.zip` and `web/leaderboard.json`: both are
-    assembled by `scripts/build_web.py` during the deploy. Committing build
-    output makes every rebuild a diff, and every merge a conflict.
 
 ---
 

@@ -189,12 +189,6 @@ que la distribución empaquetada la lleve:
 license = "MIT"
 ```
 
-!!! tip "Una decisión, y se toma una vez"
-    [choosealicense.com](https://choosealicense.com) existe exactamente para
-    esto y se resuelve en un minuto. No le dediques una tarde, y no la dejes
-    vacía: un repositorio público sin licencia es el único error de aquí que
-    tiene consecuencias reales.
-
 ---
 
 ## Configurarlo
@@ -211,7 +205,6 @@ repositorio y su página principal:
 La configuración que *impone* un flujo de trabajo de equipo saludable —proteger
 `main`, exigir revisiones y comprobaciones que pasen— es lo bastante importante
 como para tener su propia página: [Configuración del repositorio](repository-configuration.md).
-Configúrala una vez que el flujo de trabajo y las Actions estén en su sitio.
 
 ---
 
@@ -258,9 +251,6 @@ flowchart LR
     PR -->|merged| M[main]
     PR -.->|auto-closes| I
 ```
-
-El pull request en sí —cómo abrirlo, describirlo, revisarlo y fusionarlo— es el
-tema de la página siguiente.
 
 !!! tip "Plantillas de issue"
     Un repositorio puede prerrellenar los issues nuevos desde

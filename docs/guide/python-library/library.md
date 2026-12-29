@@ -25,11 +25,6 @@ cosas concretas:
 | **Librería** | Un paquete (o conjunto de paquetes) pensado para ser reutilizado por otro código. |
 | **Distribución** | El artefacto empaquetado que instalas — lo que `pip install` descarga. |
 
-La progresión es de escala: un **módulo** es un archivo, un **paquete** agrupa
-módulos en una carpeta, una **librería** es un paquete diseñado para
-reutilizarse, y una **distribución** es esa librería empaquetada para poder
-instalarse en otro sitio.
-
 ```mermaid
 flowchart LR
     M["Módulo<br/>(game.py)"] --> P["Paquete<br/>(hanoiarena/)"]
@@ -84,24 +79,8 @@ model.fit(X_train, y_train)      # entrenar
 predictions = model.predict(X_test)  # usar
 ```
 
-y eres productivo de inmediato — sin leer su código fuente. De eso se trata una
-librería. Vale la pena nombrar qué hace que funcione, porque son exactamente las
-cualidades a las que aspirar en `hanoiarena`:
-
-- **Una interfaz consistente.** Casi todos los estimadores de scikit-learn tienen
-  los mismos métodos `.fit()` / `.predict()`, así que en cuanto aprendes uno,
-  puedes adivinar los demás.
-- **Valores por defecto sensatos.** `LogisticRegression()` funciona sin
-  argumentos; solo tocas los parámetros cuando lo necesitas.
-- **Nombres y documentación claros.** `fit`, `predict`, `LogisticRegression` dicen
-  lo que hacen, y cada objeto público tiene documentación.
-
-`hanoiarena` apunta a esas mismas tres cualidades. `hanoiarena.game` es un puñado de
-funciones puras, y las que consultan o avanzan una partida reciben todas el estado
-primero; `play_game(player, start)` funciona sin más argumentos, con límites de
-tiempo sensatos; y `legal_moves`, `is_solved` y `move_cost` no necesitan glosario.
-Diseñar esa superficie deliberadamente es de lo que trata
-[la página de API](api.md).
+y eres productivo de inmediato, sin leer su código fuente. Qué hace buena una interfaz
+así está en [API](api.md#disenar-una-api-buena).
 
 ---
 

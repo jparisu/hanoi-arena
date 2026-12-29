@@ -126,30 +126,8 @@ Unos cuantos ajustes más mantienen el repositorio ordenado, en su mayoría bajo
 
 ## Buenas prácticas
 
-La configuración impone reglas, pero un proyecto saludable también depende de
-hábitos que los ajustes no pueden comprobar:
-
-- **Pull requests con commits bien escritos.** Commits pequeños y atómicos con
-  mensajes claros (véase
-  [Flujo de trabajo § Buenas prácticas de commit](workflow.md#buenas-practicas-de-commit))
-  hacen la revisión rápida y el historial legible.
-- **Verde antes de la revisión.** Consigue que las comprobaciones pasen antes de
-  pedirle a un compañero que revise — no gastes su tiempo en algo que CI habría
-  detectado.
-- **Contribución equilibrada.** En un trabajo en equipo, todos deberían abrir pull
-  requests y todos deberían revisarlos. La página **Insights → Contributors** hace
-  visible el equilibrio (o el desequilibrio).
-- **Revisa con amabilidad y concreción.** Comenta sobre el código, no sobre la
-  persona; sugiere, no te limites a rechazar.
-
-Juntos, las reglas impuestas y estos hábitos son lo que permite a un equipo
-moverse rápido *sin* romper `main` ni pisarse el trabajo unos a otros.
-
-!!! danger "Los workflows programados se desactivan tras 60 días de inactividad"
-    GitHub apaga los disparadores `schedule:` en un repositorio sin actividad
-    durante dos meses, y solo te avisa por correo. Si después de unas vacaciones la
-    evaluación semanal ya no se ejecuta, comprueba esto primero y reactívala desde la
-    pestaña Actions.
+En un trabajo en equipo, todos deberían abrir pull requests y todos deberían
+revisarlos. La página **Insights → Contributors** hace visible el equilibrio.
 
 ---
 

@@ -283,17 +283,6 @@ ahora bastan un simple `git push` y `git pull`.
 
 ---
 
-## Resumen
-
-En una sesión corta has usado todas las ideas centrales de esta sección:
-
-- **`init`** para crear un repositorio y **`.gitignore`** para mantenerlo limpio,
-- **`add`** y **`commit`** para registrar instantáneas,
-- **`status`**, **`log`** y **`diff`** para inspeccionar el estado,
-- **`branch`** / **`checkout`** para trabajar de forma aislada,
-- **`merge`** —incluido **resolver un conflicto**— para juntar el trabajo,
-- **`remote`** y **`push`** para compartirlo con el mundo.
-
 Este es exactamente el ciclo que repetirás, una y otra vez, durante el resto del
 proyecto. El siguiente paso es hacerlo *en equipo*, que es de lo que trata la
 [sección de GitHub](../github/index.md).

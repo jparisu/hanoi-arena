@@ -93,19 +93,8 @@ pytest
 ```
 
 !!! tip "Instala el paquete antes de probarlo"
-    El paquete vive bajo `src/`, que Python no busca por defecto, así que un
-    `pytest` a secas en un clon recién hecho falla con
-    `No module named 'hanoiarena'`. La instalación editable (`pip install -e .`) es
-    lo que lo pone en la ruta — y hace que las pruebas se ejecuten contra la
-    librería exactamente como la recibe un usuario. Las partes del proyecto que
-    *no* son paquetes instalados, como `players/` y `web/`, las pone en la ruta
-    `conftest.py`.
-
-```console
-$ pytest -q tests/test_game.py
-.........................................                                [100%]
-41 passed in 0.04s
-```
+    Sin instalarlo, `pytest` falla con `No module named 'hanoiarena'`
+    ([por qué](organization.md#the-src-layout)).
 
 Las funciones del día a día que usarás:
 
@@ -149,20 +138,9 @@ Cuando tu librería define una interfaz que rellenan personas de fuera (véase
 [API § Diseñar una API que otros implementan](api.md#disenar-una-api-que-otros-implementan)),
 las pruebas más valiosas son las que comprueban **todas** las implementaciones
 contra las mismas reglas. En este proyecto, cada bot enviado juega en todos los
-niveles:
+niveles, en [`test_custom_players.py`](https://github.com/jparisu/hanoi-arena/blob/main/tests/test_custom_players.py).
 
-```python
-# tests/test_custom_players.py
-@pytest.mark.parametrize("level", LEVELS, ids=lambda level: level.name)
-@pytest.mark.parametrize("name", CUSTOM_NAMES)
-def test_plays_every_level_without_failing(name, level):
-    """Not solving a game is allowed; crashing, hanging or cheating is not."""
-    for seed in SEEDS:
-        result = play_game(_kind(name), create_state(level, seed), seed=seed, limits=LIMITS)
-        assert result.result not in FAILURES, f"seed {seed}: {result.result}: {result.detail}"
-```
-
-`CUSTOM_NAMES` sale de `players/custom/players.yaml`, así que un bot nuevo queda
+La lista de bots sale de `players/custom/players.yaml`, así que un bot nuevo queda
 cubierto en cuanto se añade su línea. El mismo archivo comprueba que ningún nombre se
 repite y que el bot no importa la solución ni a otro jugador. Se ejecuta en su propio
 workflow, para que un bot roto no ponga en rojo los pull requests de los demás.
@@ -172,8 +150,7 @@ implementación que se porta mal. `tests/test_evaluation.py` define bots rotos a
 propósito: `Crashes` lanza una excepción, `Illegal` hace trampas, `Hangs` no responde
 nunca, `Circles` mueve siempre el mismo disco de un lado a otro, `HangsAtBirth` se
 cuelga al construirse. Las pruebas afirman que cada uno pierde su propia partida, con
-el motivo anotado, y que la ejecución continúa. Esa es la diferencia entre un ejecutor que funciona y un
-ejecutor que puedes dejar desatendido con el código de un desconocido dentro.
+el motivo anotado, y que la ejecución continúa.
 
 ---
 

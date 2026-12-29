@@ -6,26 +6,13 @@ que se conecten bots de otras personas, bots propios, una página donde cualquie
 pueda jugar y una evaluación que puntúe a todos los bots y publique el resultado.
 Esta guía ordena ese trabajo en una lista de tareas.
 
-El trabajo se reparte en siete pasos, numerados del 0 al 6, y cada paso en varias
-tareas, de la **T0.1** a la **T6.3**. Cada tarea se apoya en la anterior, de modo
-que saltarse una obliga a volver a ella más tarde con más código encima.
-
 ## Cómo se usa
 
-Cada tarea describe qué debe quedar hecho en cada momento.
-Decidir cómo hacerlo forma parte del ejercicio, y la técnica que
-hace falta está explicada en la sección de la [Guía](index.md) que cada tarea
-enlaza.
-
-Toda tarea termina en un resultado observable —una URL que se abre, un comando
-que responde, una prueba que pasa— señalado en un recuadro verde. Mientras ese
-resultado no se pueda demostrar, la tarea sigue abierta.
-
-Bajo el título de cada tarea aparece el **requisito** del enunciado al que
-contribuye, numerado del 1.1 al 5.3. Son dos numeraciones distintas: **T1.2** es
-una tarea de esta guía y **1.2** es un requisito del enunciado. La tabla
-[Qué página ayuda con cada requisito](index.md#que-pagina-ayuda-con-cada-requisito)
-hace el camino inverso.
+Cada tarea dice qué debe quedar hecho y enlaza la página que explica la técnica. Termina
+en un resultado que se puede comprobar, señalado en un recuadro verde. Bajo su título
+está el **requisito** del enunciado al que contribuye: **T1.2** es una tarea de esta
+guía y **1.2** es un requisito
+([qué página ayuda con cada uno](index.md#que-pagina-ayuda-con-cada-requisito)).
 
 !!! note "El enunciado manda"
     Esta guía propone un camino, no el único. Lo que se evalúa son los requisitos
@@ -43,16 +30,6 @@ hace el camino inverso.
 ---
 
 ## El recorrido completo
-
-```mermaid
-flowchart LR
-    S0["0 · El repositorio"] --> S1["1 · El juego"]
-    S1 --> S2["2 · La plataforma"]
-    S2 --> S3["3 · Los bots"]
-    S3 --> S4["4 · La web"]
-    S4 --> S5["5 · La evaluación"]
-    S5 --> S6["6 · La entrega"]
-```
 
 | Paso | Qué construyes | Cuando acaba, tienes | Requisitos principales |
 |---|---|---|---|
@@ -117,11 +94,7 @@ y con los tres archivos que GitHub ofrece al crearlo: un `README`, un
 `.gitignore` para Python y una licencia. Los compañeros de equipo se invitan como
 colaboradores desde el primer momento.
 
-La licencia es la parte que más gente se salta y la que más consecuencias tiene.
-Un repositorio público sin licencia no es software libre, porque por defecto se
-aplica el copyright y nadie puede reutilizar el código legalmente. La licencia
-recomendada es **MIT**, salvo que el equipo tenga un motivo concreto para elegir
-otra.
+La licencia recomendada es **MIT**.
 
 **Referencias.** [Primeros pasos](github/first-steps.md) ·
 [Elegir una licencia](github/first-steps.md#elegir-una-licencia)
@@ -413,10 +386,9 @@ una persona necesita un minuto donde un bot necesita un segundo, y a veces convi
 quitarlo. Pertenece a quien dirige la partida, no a las reglas, que siguen siendo
 funciones puras.
 
-En un juego de un jugador hace falta algo más. No hay un rival que termine la
-partida, y un bot que da vueltas en círculo cumple siempre el límite por jugada. Un
-máximo de movimientos, o un tiempo total por partida, garantiza que toda partida
-acaba. Hanói usa los dos:
+Un bot que da vueltas en círculo cumple siempre el límite por jugada. Un máximo de
+movimientos, o un tiempo total por partida, garantiza que toda partida acaba. Hanói
+usa el segundo:
 
 ```python
 @dataclass(frozen=True)
@@ -695,8 +667,7 @@ El primer bot aplica una regla práctica sobre el juego de forma voraz: puntúa 
 movimiento legal según lo cerca que parece dejar la partida del objetivo, juega el
 que más puntúa y no mira más allá.
 
-Un bot así tropieza enseguida con dos problemas propios de los juegos de un
-jugador. Da **vueltas en círculo**, porque el movimiento que mejor puntúa es a
+Un bot así tropieza enseguida con dos problemas. Da **vueltas en círculo**, porque el movimiento que mejor puntúa es a
 menudo deshacer el anterior, así que necesita recordar por dónde ha pasado. Y cae
 en **callejones sin salida**, porque muchos juegos exigen alejarse del objetivo
 para poder alcanzarlo.
@@ -1069,11 +1040,6 @@ difícil es el bot que **no termina nunca**: Python no puede detener una funció
 atascada desde fuera, así que hay que ejecutarla en otro proceso y matarlo cuando se
 agota el tiempo.
 
-Este comportamiento se demuestra con pruebas y con bots rotos a propósito: uno que
-falla, uno que hace trampas, uno que da vueltas en círculo y otro que se queda
-bloqueado. Cada uno debe perder únicamente sus propias partidas mientras la
-ejecución llega hasta el final.
-
 **Referencias.** [Pruebas](python-library/testing.md) ·
 [La evaluación](../game/advanced/evaluation.md)
 
@@ -1116,21 +1082,13 @@ Un flujo de trabajo ejecuta la evaluación cada vez que se fusiona un pull reque
 `main`, además de una vez por semana, y admite también el lanzamiento manual
 mediante `workflow_dispatch`.
 
-El resultado necesita un sitio donde guardarse, y no puede ser `main`: está
-protegida, y un flujo de trabajo no debería saltarse la regla que cumple todo el
-equipo. La solución de este repositorio es una **rama aparte, `scores`**, que solo
-contiene la clasificación. El flujo escribe ahí, nadie tiene que aprobar nada y el
-historial de `main` se queda con los cambios de verdad.
+El resultado se guarda en una **rama aparte, `scores`**, porque `main` está protegida
+([por qué](github/actions.md#por-que-una-rama-aparte)). Dos cosas que conviene saber:
 
-Hay dos trampas que conviene conocer de antemano:
-
-- **Un commit creado por un flujo de trabajo con su token por defecto no emite
-  ningún evento `push`.** El despliegue de Pages no se entera de que existe una
-  clasificación nueva, así que debe escuchar además a la finalización del flujo de
-  la evaluación, mediante `workflow_run`.
-- **Los bots son código de otras personas.** El trabajo que los ejecuta no debe
-  tener permiso de escritura en el repositorio. Un trabajo juega las partidas y
-  otro, que no ejecuta ningún bot, guarda el resultado.
+- Pages no se entera del commit de otro flujo de trabajo: tiene que escuchar
+  `workflow_run`.
+- El trabajo que ejecuta los bots no debe tener permiso de escritura. Otro guarda el
+  resultado.
 
 **Referencias.** [GitHub Actions](github/actions.md) ·
 [Cuando el sitio no se vuelve a desplegar](github/pages.md#cuando-el-sitio-no-se-vuelve-a-desplegar)

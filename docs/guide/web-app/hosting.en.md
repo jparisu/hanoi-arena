@@ -73,34 +73,6 @@ numbers.
 
 ---
 
-## What a free tier gives you, and what it takes back
-
-Both routes in this section are free. They are free in different ways, and the
-differences are the ones that will surprise you during a demo.
-
-**A static host** (GitHub Pages) has essentially no moving parts. It does not
-sleep, it does not cold-start, and there is nothing to crash. The costs are
-paid once, at load time: everything the page needs must be downloaded before it
-works. For a Pyodide page that is a real wait — several seconds on a first
-visit — and you should show a loading state rather than a blank screen.
-
-**A dynamic host** (Streamlit Community Cloud) gives you a process, and a free
-process is a rationed one:
-
-- it **sleeps** after a period with no visitors, and the next visitor waits for
-  it to wake up;
-- CPU and memory are **capped**, and an expensive bot can hit the cap;
-- there is **no persistent disk** — anything the app writes is gone on the next
-  restart;
-- the URL is on somebody else's domain, and is not yours.
-
-!!! tip "Sleep is a demo problem, not a technical one"
-    Open your app a minute before you present it. A woken app is as fast as any
-    other; a cold one spends thirty seconds on a splash screen while somebody
-    is watching you.
-
----
-
 ## Where data lives when there is no database
 
 You will want to store *something* — a scoreboard, a set of results, a saved
@@ -121,31 +93,9 @@ as not to mix results with code or bypass the protection of `main`, and the depl
 copies it next to the page — see
 [The scoreboard](../../game/advanced/scoreboard.md).
 
-Sharing state *between different visitors* is the thing none of these do. If
-two people must see each other's moves in real time, you need a server, and
-that is a much larger project than this one.
+None of these options shares data *between different visitors*: that needs a server.
 
 ---
-
-## The two routes
-
-<div class="grid cards" markdown>
-
-- [**Streamlit**](streamlit/index.md) — write the whole app in Python. No HTML,
-  no JavaScript. Dynamic: it needs a process, and on the free tier that process
-  sleeps.
-- [**Static web**](static-web/index.md) — HTML, CSS and JavaScript in a folder,
-  optionally running your Python through Pyodide. Static: nothing to sleep,
-  nothing to pay, but the browser does all the work.
-
-</div>
-
-Pick **Streamlit** if your team writes Python and nothing else, and you want
-something on screen today. Pick **static** if you want a URL that is always
-instant, or you are willing to write some JavaScript to get one.
-
-Both are real answers. Neither is more correct than the other, and the
-[Web app](index.md) page has the comparison table side by side.
 
 !!! note "Whatever you pick, the logic stays in the library"
     The app is a **shell**. It draws the board, reads the clicks and calls your

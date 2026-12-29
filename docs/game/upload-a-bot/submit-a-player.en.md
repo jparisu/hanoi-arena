@@ -24,14 +24,8 @@ flowchart LR
   the rules of your course.
 
 You may use the Python standard library, `hanoiarena.game`, `hanoiarena.levels` and
-`hanoiarena.player`. A bot that imports anything from this list is rejected
-automatically:
-
-| Forbidden import | Why |
-|---|---|
-| `hanoiarena.solver` | it already knows the exact solution: the exercise is to find it yourself |
-| `hanoiarena.evaluation` | it is the machinery that judges the bots |
-| `players` | they are other people's bots |
+`hanoiarena.player`. The rest
+[may not be imported](player-api.md#functions-you-can-use).
 
 ### The name must be unique
 

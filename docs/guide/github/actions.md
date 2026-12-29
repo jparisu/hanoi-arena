@@ -261,19 +261,9 @@ jobs:
 ausente del `nav`— en una construcción fallida. Cazarlos en CI es justamente el
 objetivo; véase [MkDocs](../documentation/mkdocs.md).
 
-!!! warning "No filtres por rutas una comprobación obligatoria"
-    El disparador `pull_request` de aquí **no** está filtrado a `docs/**`, y es
-    deliberado.
-
-    Un workflow que es una *comprobación de estado obligatoria* pero no se ejecuta
-    deja su check permanentemente en estado "Expected" — y una comprobación
-    esperada que nunca llega bloquea la fusión **para siempre**. Un envío de
-    jugador toca solo `players/custom/`, así que un filtro `docs/**` aquí haría
-    imposible fusionar absolutamente todos esos PR. Ejecutarla siempre sale más
-    barato que la confusión.
-
-    Por la misma razón, `custom-players.yml` filtra por rutas su disparador `push`,
-    pero no el de `pull_request`.
+El disparador `pull_request` no filtra por rutas a propósito: una comprobación
+obligatoria que no se ejecuta
+[bloquea la fusión](repository-configuration.md#comprobaciones-de-estado-obligatorias).
 
 ---
 
@@ -443,16 +433,6 @@ necesita, y durante el menor tiempo posible. Los detalles que lo hacen funcionar
   comando.
 - **`git reset --soft FETCH_HEAD`** coloca el commit nuevo detrás del último de la
   rama, sin traer sus archivos. Así se conserva el historial.
-- **`timeout-minutes: 350` es un cálculo, no una suposición.** Cada partida tiene un
-  límite de 30 s. En el peor caso, un bot gasta 30 s en cada una de sus 56 partidas:
-  28 minutos. Casi seis horas, el máximo de GitHub, dan para 12 bots así, y uno normal
-  tarda unos segundos.
-
-!!! danger "Nunca escribas un marcador de omisión de CI en un commit automático"
-    Poner `[skip ci]` en un mensaje de commit suprime los workflows de `push` y
-    `pull_request` de ese commit, **todos**, no solo el que tenías en mente. Basta
-    con que el texto aparezca en el mensaje, aunque sea para hablar de él. Por eso
-    el mensaje de aquí es un simple `chore(scores): evaluate` y el commit evaluado.
 
 ---
 

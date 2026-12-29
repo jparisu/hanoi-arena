@@ -8,35 +8,20 @@ y qué límites tiene.
 
 ## Empieza copiando esto
 
-Un bot completo que ya funciona. Se imagina 20 partidas al azar y juega la más
-barata de las que resuelven el juego. Guárdalo como `lucky_bot.py`:
+Un bot completo que ya funciona: juega un movimiento legal al azar. Guárdalo como
+`my_bot.py`:
 
 ```python
-from __future__ import annotations
-
 import random
 
-from hanoiarena.game import Move, State, apply_move, is_solved, legal_moves
+from hanoiarena.game import Move, State, legal_moves
 from hanoiarena.player import Player
 
-ATTEMPTS = 20
-MAX_MOVES = 200
 
-
-class LuckyBot(Player):
-    """Imagines random games and plays the cheapest one that solves the puzzle."""
-
-    def __init__(self, seed: int = 0) -> None:
-        self._rng = random.Random(seed)
-        self._plan: list[Move] = []
-
-    @classmethod
-    def create(cls, seed: int) -> LuckyBot:
-        return cls(seed)
-
+class MyBot(Player):
     @classmethod
     def get_name(cls) -> str:
-        return "lucky"
+        return "my-bot"
 
     @classmethod
     def get_authors(cls) -> list[str]:
@@ -44,61 +29,31 @@ class LuckyBot(Player):
 
     @classmethod
     def get_description(cls) -> str:
-        return "Imagines 20 random games and plays the cheapest one that solves the puzzle."
+        return "Plays a random legal move."
 
     @classmethod
     def get_icon(cls) -> str:
         return "🍀"
 
     def choose_move(self, state: State) -> Move:
-        if not self._plan:
-            self._plan = self._make_plan(state)
-        return self._plan.pop(0)
-
-    def _make_plan(self, state: State) -> list[Move]:
-        games = [self._imagine(state) for _ in range(ATTEMPTS)]
-        # Solved games first (False sorts before True), and then the cheapest.
-        _, plan = min(games, key=lambda game: (not is_solved(game[0]), game[0].cost))
-        return plan
-
-    def _imagine(self, state: State) -> tuple[State, list[Move]]:
-        """Play at random for a while, without touching the real one."""
-        plan: list[Move] = []
-        last_disc = 0
-        while not is_solved(state) and len(plan) < MAX_MOVES:
-            moves = legal_moves(state)
-            # Moving the same disc twice in a row is never useful.
-            useful = [move for move in moves if state.pegs[move[0]][-1] != last_disc]
-            move = self._rng.choice(useful or moves)
-            last_disc = state.pegs[move[0]][-1]
-            state = apply_move(state, move)
-            plan.append(move)
-        return state, plan
+        return random.choice(legal_moves(state))
 ```
 
-Resuelve los tres niveles, pero solo saca una nota decente en **easy**. Aun así,
-hace bien lo que todo bot tiene que hacer: planifica una vez, recuerda su plan,
-respeta los límites y usa la semilla que le dan.
-
-!!! warning "Es un punto de partida, no una entrega"
-    Copia la **estructura** y escribe tu propia estrategia en `choose_move`. Enviar
-    este bot, u otro que ya exista, con otros parámetros
-    [no se acepta](submit-a-player.md#trabajo-propio).
+Para hacer el tuyo, cambia los datos y escribe tu estrategia en `choose_move`.
 
 ### Pruébalo
 
 Crea otro archivo al lado, `try_bot.py`, y ejecútalo con `python try_bot.py`:
 
 ```python
-from lucky_bot import LuckyBot
+from my_bot import MyBot
 
 from hanoiarena.evaluation import play_game
 from hanoiarena.levels import LEVELS, create_state
 
 for level in LEVELS:
-    result = play_game(LuckyBot, create_state(level, seed=0))
-    print(f"{level.name:<7} {result.result:<13} cost {result.cost:>5}   "
-          f"optimal {result.optimal:>3}   score {result.score:5.1f}   {result.detail}")
+    result = play_game(MyBot, create_state(level, seed=0))
+    print(level.name, result.result, result.score, result.detail)
 ```
 
 `play_game` juega con las mismas reglas y los mismos límites que la evaluación
@@ -108,12 +63,6 @@ qué.
 ---
 
 ## Los métodos
-
-```mermaid
-flowchart LR
-    T["🏆 La evaluación"] -->|"state"| B["🤖 Tu bot<br/>choose_move"]
-    B -->|"(0, 2)"| T
-```
 
 Hay cinco métodos obligatorios, que dicen **quién eres** y **juegan**, y uno
 opcional:
@@ -126,9 +75,6 @@ opcional:
 | `get_icon()` | `str` | **un** emoji, que se muestra junto a tu nombre |
 | `choose_move(state)` | `tuple[int, int]` | el movimiento: `(poste de origen, poste de destino)` |
 | `create(seed)` | tu bot | *opcional*: construye el bot para una partida |
-
-Los cuatro primeros son `@classmethod` porque la evaluación, la web y la
-documentación necesitan mostrar un bot **sin construirlo**.
 
 !!! note "Python no te deja olvidarte de ninguno"
     Los cinco obligatorios son abstractos. Si falta uno, Python lo dice al crear el
@@ -213,15 +159,18 @@ Están en `hanoiarena.game`. No hace falta que las vuelvas a escribir:
 
 La evaluación llama a `create(seed)` una vez por partida, y esa misma instancia
 juega **la partida entera**. Por eso puedes planificar en el primer movimiento y
-guardar el plan en `self`, como hace el ejemplo. Al terminar la partida, la
+guardar el plan en `self`. Al terminar la partida, la
 instancia desaparece: no se puede pasar nada a la siguiente.
 
 Por defecto, `create(seed)` hace `cls()` e ignora la semilla. Sobrescríbelo si tu bot
 usa azar o necesita parámetros:
 
 ```python
+def __init__(self, seed: int) -> None:
+    self._random = random.Random(seed)
+
 @classmethod
-def create(cls, seed: int) -> LuckyBot:
+def create(cls, seed: int) -> Player:
     return cls(seed)
 ```
 

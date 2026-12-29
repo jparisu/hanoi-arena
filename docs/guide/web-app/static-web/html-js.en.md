@@ -104,7 +104,7 @@ next to it:
 async function loadScoreboard() {
   const resp = await fetch("leaderboard.json", { cache: "no-store" });
   if (resp.status === 404) {
-    showMessage("No leaderboard yet. It appears after the first run of the Evaluation workflow.");
+    showMessage("There are no results yet.");
     return;
   }
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -124,13 +124,6 @@ with its message. If both say "no data yet", a broken file goes unnoticed for we
 `{ cache: "no-store" }` matters more than it looks. Without it a browser will
 happily serve you yesterday's copy of a file that a workflow updated an hour
 ago, and you will spend an afternoon debugging an evaluation that ran correctly.
-
-!!! warning "Everything you ship is public"
-    There is no private half of a static site. Your JavaScript, your JSON and
-    anything embedded in them can be read by any visitor with the developer
-    tools open. Never put a token, a password or an answer key in a file the
-    browser downloads. If you need a secret, you need a server — see
-    [Hosting](../hosting.md).
 
 ---
 

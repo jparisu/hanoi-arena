@@ -107,41 +107,12 @@ Luego añade esa clave una segunda vez en GitHub, como **Signing Key**, en
 ## Pull request
 
 Una vez subida tu rama, abre un **pull request** (PR) para proponer fusionarla en
-`main`. En GitHub, subir una rama nueva muestra un botón **"Compare & pull
-request"**; desde la línea de comandos, la salida del push imprime un enlace que
-abre el mismo formulario.
-
-Un buen pull request:
-
-- tiene un **título claro** y una **descripción** de qué cambió y por qué;
-- **enlaza el issue** que resuelve con `Closes #12`, para que el issue se cierre
-  automáticamente al fusionar (véase [Primeros pasos](first-steps.md#issues-y-pull-requests));
-- es **lo bastante pequeño para revisarlo** — un PR enfocado se revisa mejor que
-  uno enorme.
-
-Abrir el PR es lo que dispara las comprobaciones automatizadas
-([GitHub Actions](actions.md)): en este repositorio eso significa `ruff`, `mypy`
-y `pytest` en tres versiones de Python, una evaluación rápida de prueba, una
-comprobación aparte para los bots enviados y una construcción estricta de la
-documentación — todo sobre tu rama, todo informado en el PR.
-
-Los pull requests tienen su propia página: consulta
-[**Pull requests**](pull-requests.md) para plantillas, mecánica de revisión y
-estrategias de fusión.
+`main`. Las comprobaciones se ejecutan solas y otra persona lo revisa.
+[**Pull requests**](pull-requests.md) explica cómo abrirlo, describirlo y revisarlo.
 
 ---
 
-## Revisión y merge
-
-Un pull request es una **conversación**, no una formalidad:
-
-1. Un compañero **revisa** el diff, dejando comentarios en líneas concretas y o
-   bien **aprobando** o bien **pidiendo cambios**.
-2. Tú respondes subiendo más commits a la misma rama —el PR se actualiza
-   automáticamente— hasta que quien revisa queda satisfecho y las comprobaciones
-   están en verde.
-3. El PR se **fusiona** en `main`, normalmente con el botón **"Squash and merge"**
-   o **"Merge"**.
+## Después de la fusión
 
 Tras la fusión, trae el cambio de vuelta a tu `main` local y borra la rama
 terminada:

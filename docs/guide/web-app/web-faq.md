@@ -9,19 +9,6 @@ con la página donde el tema se trata a fondo.
     dan una URL pública y los dos bastan para este proyecto. Un dominio propio
     es opcional y no cambia nada técnicamente.
 
-??? question "¿Streamlit o página estática? ¿Cuál uso?"
-    Streamlit si tu equipo escribe Python y nada más; estática si quieres una
-    página siempre instantánea que nunca se duerme. La tabla comparativa está
-    en [Aplicación web](index.md), y [Alojamiento](hosting.md) explica el
-    porqué de la diferencia. Las dos son respuestas válidas.
-
-??? question "¿Puedo reescribir las reglas del juego en JavaScript? Sería más fácil."
-    Puedes, y te vas a arrepentir. Dos implementaciones de las mismas reglas
-    siempre se desvían, y entonces tu página y tu evaluación no se ponen de
-    acuerdo en qué movimientos son legales. O ejecutas tu Python en el navegador con
-    [Pyodide](static-web/pyodide.md), o usas [Streamlit](streamlit/index.md) y
-    así no hay un segundo lenguaje.
-
 ??? question "¿Por qué mi sitio de GitHub Pages da un 404?"
     Cuatro causas habituales, en el orden en que conviene mirarlas: Pages no
     está activado (**Settings → Pages**); el **Source** apunta a una rama que
@@ -44,20 +31,6 @@ con la página donde el tema se trata a fondo.
     `{ cache: "no-store" }` a cualquier `fetch()` de un archivo que actualice
     tu workflow.
 
-??? question "¿Por qué mi aplicación de Streamlit tarda 30 segundos la primera vez?"
-    Se había dormido. Una aplicación gratuita en Community Cloud se apaga tras
-    un rato sin visitas, y la siguiente persona espera a que despierte. No hay
-    nada mal y no hay ajuste para desactivarlo: abre la aplicación unos minutos
-    antes de una demostración. Mira
-    [los límites](streamlit/cloud.md#los-limites-que-te-van-a-morder).
-
-??? question "¿Por qué mi página con Pyodide tarda varios segundos en *cada* primera visita?"
-    Porque está descargando un intérprete de Python — unos 10 MB, más tu propio
-    código. Ese coste es real y no se puede quitar; enseña un mensaje de
-    progreso en vez de una pantalla en blanco, y ten en cuenta que la segunda
-    visita es rápida porque el navegador lo cachea. Mira
-    [lo que paga quien visita](static-web/pyodide.md#lo-que-paga-quien-visita).
-
 ??? question "Mi aplicación de Streamlit reinicia el tablero en cada clic."
     Estás guardando la partida en una variable normal. Streamlit reejecuta el
     script entero en cada interacción, así que solo sobrevive
@@ -73,34 +46,12 @@ con la página donde el tema se trata a fondo.
     repositorio tiene unas 2.000 líneas y ningún paso de compilación de
     JavaScript.
 
-??? question "¿Dónde guardo datos si no hay base de datos?"
-    En un **archivo JSON en el repositorio**, escrito por un
-    [workflow](../github/actions.md) en una rama aparte y leído por la página con
-    un `fetch()`. Está versionado y es gratis. Para preferencias de
-    cada visitante, `localStorage`. Para una partida que se comparte, la URL.
-    Mira [Alojamiento](hosting.md#donde-viven-los-datos-cuando-no-hay-base-de-datos).
-
-??? question "¿Puedo esconder una clave de API en mi JavaScript?"
-    No. Todo lo que el navegador descarga lo puede leer cualquiera que abra las
-    herramientas de desarrollo — minificarlo no cambia nada. Si algo tiene que
-    ser secreto, no puede vivir en una página estática: ponlo en los
-    [secretos de Streamlit](streamlit/cloud.md#configuracion-y-secretos) o
-    quita el requisito. Para un proyecto de juego casi seguro que no necesitas
-    ninguno.
-
 ??? question "¿Puede la página guardar la puntuación de quien juega y compararla con la de los demás?"
     No sin un servidor. Todas las opciones de esta sección ejecutan la partida
     o en un navegador o en un proceso; no hay nada que reúna los resultados de
     visitantes distintos. La práctica pide que una persona pueda jugar una partida
     completa y que se publique la clasificación de los **bots**, y las dos cosas
     caben de sobra. Un récord personal se puede guardar en `localStorage`.
-
-??? question "¿Tengo que hacer commit de los archivos construidos?"
-    No, y no deberías. `web/py.zip` y una copia de `leaderboard.json` son
-    salida de la construcción: deja que los produzca el
-    [workflow de despliegue](../github/actions.md) y mantenlos en
-    `.gitignore`. La salida de construcción commiteada convierte cada
-    reconstrucción en un diff y cada merge en un conflicto.
 
 ??? question "Mi despliegue funciona pero el pull request de un fork no publica una vista previa. ¿Está roto?"
     No, es deliberado. Un workflow lanzado por un fork se ejecuta sin secretos

@@ -132,37 +132,15 @@ Cuatro partes merecen entenderse:
 - **`[tool.*]`** — configuración de otras herramientas en un solo sitio, en lugar
   de un `.flake8`, un `.mypy.ini` y un `pytest.ini` ensuciando la raíz.
 
-!!! note "La configuración real lleva sus razones"
-    El bloque `[tool.mypy]` de este proyecto lleva casi tanto comentario como
-    ajustes. Explica, por ejemplo, que sin `explicit_package_bases` el archivo
-    `players/builtin/random.py` se convierte en el módulo `random` y **oculta la
-    librería estándar** — de modo que cada `import random` del paquete resolvía a
-    una clase de jugador. La configuración que te sorprendió una vez sorprenderá a la
-    siguiente persona; deja escrito por qué está ahí.
-
 ### `__init__.py`
 
 Un archivo `__init__.py` marca un directorio como **paquete regular**. Desde
 Python 3.3 una carpeta sin él todavía puede importarse, como *paquete de espacio
 de nombres*, pero una librería debería ser explícita: el archivo se ejecuta la
-primera vez que se importa el paquete y define su **superficie pública**. El de
-este proyecto, recortado:
+primera vez que se importa el paquete y define su **superficie pública**.
 
-```python
-from . import game, levels
-from .game import Move, State
-from .player import Player
-from .registry import REGISTRY, Registry
-
-__all__ = ["game", "levels", "Move", "State", "Player", "Registry", "REGISTRY", "__version__"]
-__version__ = "0.1.0"
-```
-
-Ocho nombres, elegidos deliberadamente. Son los que necesita quien escribe un bot.
-Todo lo demás —la evaluación, el cargador del manifiesto, el cálculo del óptimo— es
-alcanzable por su ruta completa pero no forma parte de lo que el paquete anuncia en
-su portada. Esa distinción es el
-tema de [API](api.md).
+Qué nombres poner ahí, y el archivo de este proyecto, están en
+[API](api.md#que-es-aqui-una-api).
 
 ### `src/` — por qué el código no está en la raíz {#the-src-layout}
 
@@ -206,10 +184,9 @@ proyecto no es un paquete instalado — aquí, la raíz del repositorio (para qu
 
 ### `requirements.txt`
 
-En muchos casos este archivo se usa como una lista simple de dependencias, una
-por línea, tradicionalmente con `pip install -r requirements.txt`. Es un sistema
-tradicional por compatibilidad, pero es redundante con `pyproject.toml`, que ya
-contiene la lista de dependencias y sus versiones. Este proyecto no tiene uno.
+Solo hace falta para desplegar en
+[Streamlit](../web-app/streamlit/cloud.md#dependencias). Las dependencias de la librería
+van en `pyproject.toml`. Este proyecto no tiene uno.
 
 ---
 

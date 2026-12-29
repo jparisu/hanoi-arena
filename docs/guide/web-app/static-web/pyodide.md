@@ -170,21 +170,8 @@ del paquete desde JavaScript.
 Pyodide ocupa unos 10 MB antes de tu propio código. En una primera visita eso
 es una espera real: unos segundos con buena conexión, más en un móvil.
 
-No puedes quitar el coste, así que hazlo visible:
-
-```js
-onStatus("Loading Pyodide…");
-onStatus("Loading PyYAML…");
-onStatus("Fetching the Python code…");
-onStatus("Mounting the game engine…");
-onStatus("Registering players…");
-onStatus("Ready.");
-```
-
-Un mensaje de progreso es la diferencia entre "está cargando" y "está roto".
-Este repositorio enseña una pantalla de arranque con el paso actual y solo la
-oculta cuando el motor responde. Una página en blanco durante ocho segundos se
-lee como un fallo para todo el que no la haya visto antes.
+No puedes quitar el coste, así que enseña un mensaje de carga. Una página en blanco
+durante ocho segundos parece rota.
 
 La segunda visita es rápida: el navegador cachea los archivos de la CDN.
 

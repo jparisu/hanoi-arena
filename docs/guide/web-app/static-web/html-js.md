@@ -109,7 +109,7 @@ archivo que esté a su lado:
 async function loadScoreboard() {
   const resp = await fetch("leaderboard.json", { cache: "no-store" });
   if (resp.status === 404) {
-    showMessage("No leaderboard yet. It appears after the first run of the Evaluation workflow.");
+    showMessage("There are no results yet.");
     return;
   }
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -131,14 +131,6 @@ durante semanas.
 servirá tan tranquilo la copia de ayer de un archivo que un workflow actualizó
 hace una hora, y te vas a pasar una tarde depurando una evaluación que se ejecutó
 perfectamente.
-
-!!! warning "Todo lo que envías es público"
-    No hay una mitad privada en un sitio estático. Tu JavaScript, tu JSON y
-    cualquier cosa incrustada en ellos los puede leer cualquier visitante con
-    las herramientas de desarrollo abiertas. Nunca pongas un token, una
-    contraseña o una solución en un archivo que el navegador descarga. Si
-    necesitas un secreto, necesitas un servidor — mira
-    [Alojamiento](../hosting.md).
 
 ---
 

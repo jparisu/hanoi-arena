@@ -95,12 +95,6 @@ Leyendo el diagrama de izquierda a derecha:
 4. `git push` envía tus commits al **remoto**, para que otros los vean; `git
    pull` trae los commits de otros hasta ti.
 
-!!! tip "¿Para qué sirve el área de preparación?"
-    Al principio el área de preparación parece un paso de más, pero es lo que te
-    permite elaborar commits limpios: puedes revisar exactamente qué se va a
-    registrar y separar cambios no relacionados en commits distintos y con
-    sentido, en lugar de un único volcado enorme.
-
 ---
 
 **Siguiente:** [Organización](organization.md) — cómo se estructuran realmente los commits, las ramas y el historial.

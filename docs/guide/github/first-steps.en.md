@@ -187,12 +187,6 @@ packaged distribution carries it:
 license = "MIT"
 ```
 
-!!! tip "One decision, made once"
-    [choosealicense.com](https://choosealicense.com) exists for exactly this and
-    takes about a minute. Do not spend an afternoon on it, and do not leave it
-    empty — an unlicensed public repository is the one mistake here that has
-    real consequences.
-
 ---
 
 ## Set it up
@@ -208,8 +202,7 @@ and its main page:
 
 Configuration that *enforces* a healthy team workflow — protecting `main`,
 requiring reviews and passing checks — is important enough to have its own page:
-[Repository configuration](repository-configuration.md). Set that up once the
-workflow and Actions are in place.
+[Repository configuration](repository-configuration.md).
 
 ---
 
@@ -255,9 +248,6 @@ flowchart LR
     PR -->|merged| M[main]
     PR -.->|auto-closes| I
 ```
-
-The pull request itself — how to open, describe, review and merge it — is the
-subject of the next page.
 
 !!! tip "Issue templates"
     A repository can pre-fill new issues from `.github/ISSUE_TEMPLATE/*.md`.

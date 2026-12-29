@@ -8,19 +8,6 @@ comfortable with commits and branches first.
 
 ---
 
-## The cycle you will repeat
-
-```mermaid
-flowchart LR
-    B["🌿 Branch"] --> C["💾 Commits"]
-    C --> P["🔀 Pull request"]
-    P --> A["🤖 CI checks"]
-    A --> R["👀 Review"]
-    R --> M["✅ Merge to main"]
-```
-
----
-
 ## The pages
 
 <div class="grid cards" markdown>

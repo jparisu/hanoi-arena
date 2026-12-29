@@ -208,14 +208,13 @@ plugins:
         python:
           paths: [src]
           options:
-            show_source: true
+            show_source: false
             show_root_heading: true
             docstring_style: google
 ```
 
 Después, una única directiva en cualquier página renderiza la firma de un objeto,
-sus anotaciones de tipo, su tabla de argumentos y un enlace a las líneas de
-código:
+sus anotaciones de tipo y su tabla de argumentos:
 
 ```markdown
 ::: hanoiarena.player.Player
@@ -237,57 +236,10 @@ extra_css:
   - stylesheets/extra.css
 ```
 
-Este proyecto lo usa para dos cosas: dar a los diagramas mermaid suficiente
-contraste en modo claro y oscuro, y ensanchar la columna de contenido para que los
-bloques YAML de los workflows no queden apretados. Mantenlo pequeño — cada regla
-que añades es una regla con la que puede pelearse la siguiente versión del tema.
-
 ---
 
 ## Dos idiomas desde un solo árbol
 
-Este sitio se publica en español e inglés desde una sola carpeta `docs/`, con
-[mkdocs-static-i18n](https://ultrabug.github.io/mkdocs-static-i18n/). **No lo
-necesitas para tu proyecto** — un idioma es una respuesta perfectamente válida —
-pero si quieres dos, así se hace.
-
-La convención es un **sufijo en el nombre del archivo**: el idioma por defecto
-se queda con el archivo sin sufijo, y cada idioma adicional añade el suyo.
-
-| Archivo | Idioma |
-|---|---|
-| `rules.md` | español (el idioma por defecto) |
-| `rules.en.md` | inglés |
-
-```yaml
-plugins:
-  - search
-  - i18n:
-      docs_structure: suffix
-      fallback_to_default: true
-      languages:
-        - locale: es
-          name: Español
-          default: true
-          build: true
-        - locale: en
-          name: English
-          build: true
-          nav_translations:
-            Reglas del juego: Game rules
-```
-
-Tres cosas que conviene saber antes de empezar:
-
-- El `nav` se declara **una sola vez**, con las rutas sin sufijo, y
-  `nav_translations` traduce los títulos de la barra lateral.
-- `fallback_to_default: true` sirve la página en el idioma por defecto cuando la
-  traducción aún no existe, así que un sitio traducido a medias se construye
-  igual.
-- Cambiar de idioma por defecto **obliga a renombrar todos los archivos**, así
-  que elígelo al principio.
-
-!!! tip "Las páginas de referencia generadas se quedan en inglés"
-    Una página cuyo cuerpo sale de los docstrings renderiza el mismo texto en
-    todos los idiomas. Traduce la prosa que la rodea y dilo con un aviso corto,
-    en vez de fingir que la referencia es bilingüe.
+Este sitio se publica en español e inglés con
+[mkdocs-static-i18n](https://ultrabug.github.io/mkdocs-static-i18n/). Para tu proyecto
+basta con un idioma.

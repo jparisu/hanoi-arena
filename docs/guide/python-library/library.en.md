@@ -23,10 +23,6 @@ These four words are often used loosely. In Python they mean specific things:
 | **Library** | A package (or set of packages) meant to be reused by other code. |
 | **Distribution** | The packaged artifact you install — what `pip install` fetches. |
 
-The progression is one of scale: a **module** is a file, a **package** groups
-modules into a folder, a **library** is a package designed for reuse, and a
-**distribution** is that library bundled up so it can be installed elsewhere.
-
 ```mermaid
 flowchart LR
     M["Module<br/>(game.py)"] --> P["Package<br/>(hanoiarena/)"]
@@ -79,23 +75,8 @@ model.fit(X_train, y_train)      # train
 predictions = model.predict(X_test)  # use
 ```
 
-and you are productive immediately — without reading its source code. That is
-the whole point of a library. What makes it work is worth naming, because these
-are exactly the qualities to aim for in `hanoiarena`:
-
-- **A consistent interface.** Almost every scikit-learn estimator has the same
-  `.fit()` / `.predict()` methods, so once you learn one, you can guess the
-  others.
-- **Sensible defaults.** `LogisticRegression()` works with no arguments; you
-  only touch parameters when you need to.
-- **Clear names and documentation.** `fit`, `predict`, `LogisticRegression` say
-  what they do, and every public object has documentation.
-
-`hanoiarena` aims at the same three. `hanoiarena.game` is a handful of pure
-functions, and those that query or advance a game all take the state first;
-`play_game(player, start)` works with no other arguments, under sensible time
-limits; and `legal_moves`, `is_solved` and `move_cost` need no glossary. Designing
-that surface deliberately is what [the API page](api.md) is about.
+and you are productive right away, without reading its source code. What makes such an
+interface good is in [API](api.md#designing-a-good-one).
 
 ---
 
